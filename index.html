@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-8dy2VUBZN8Uj7mannG43o7KPLSSkx8k0JYTLCHmZl4g='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-AZH76d169KoR2Nl/o5ywdRabWYk6xNGaSH9Sf2BU1l8='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Hess Golf</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b5a3c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hess Golf">
@@ -135,10 +135,12 @@ h2{margin:32px 0 8px}.lab{margin:24px 0 8px}
 :root{--gap:max(16px,calc(env(safe-area-inset-bottom) - 10px));--bar:calc(var(--gap) + 80px)}
 #app{padding-bottom:calc(var(--bar) + 16px)}#app:has(.foot){padding-bottom:0}
 .foot{bottom:0;padding-bottom:var(--bar)}
-nav{left:16px;right:16px;bottom:var(--gap);max-width:398px;height:64px;margin:0 auto;padding:4px;border:0;border-radius:32px;background:linear-gradient(180deg,rgba(238,244,241,.74),rgba(226,235,230,.82));-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:0 8px 32px rgba(7,40,27,.2),0 0 0 .5px rgba(7,40,27,.16),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.55);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+nav{left:16px;right:16px;bottom:var(--gap);max-width:398px;height:64px;margin:0 auto;padding:4px;border:0;border-radius:32px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* The frosted sheet is its own layer, so it stays put while the glass moves over it. */
+nav::before{content:"";position:absolute;inset:0;border-radius:32px;background:linear-gradient(180deg,rgba(238,244,241,.74),rgba(226,235,230,.82));-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:0 8px 32px rgba(7,40,27,.2),0 0 0 .5px rgba(7,40,27,.16),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.55);}
 nav div{position:relative;max-width:none;height:56px;margin:0}
-nav button{min-height:56px;padding:0;border:0;color:#2f4038;transition:color .15s;-webkit-tap-highlight-color:transparent}
-nav button svg{margin-bottom:0;transition:transform .25s cubic-bezier(.2,1.3,.4,1)}nav button[aria-current]{color:var(--green)}
+nav button{min-height:56px;padding:0;border:0;color:#2f4038;-webkit-tap-highlight-color:transparent}
+nav button svg{margin-bottom:0}nav button[aria-current]{color:var(--green)}
 #lens{position:absolute;top:4px;left:4px;width:calc((100% - 8px)/5);height:56px;will-change:transform}#lens.go{transition:transform .42s cubic-bezier(.22,1.18,.36,1)}
 #lens i{position:relative;display:block;height:100%;will-change:transform;transition:transform .28s cubic-bezier(.2,1.2,.4,1),opacity .2s}
 /* Two finished pieces of glass, one resting and one lifted. Only their opacity changes, so nothing is redrawn while it moves. */
@@ -146,11 +148,11 @@ nav button svg{margin-bottom:0;transition:transform .25s cubic-bezier(.2,1.3,.4,
 #lens i::before{background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(255,255,255,.6) 48%,rgba(255,255,255,.86));box-shadow:0 1px 4px rgba(7,40,27,.16),0 0 0 .5px rgba(7,40,27,.08),inset 0 1px 1px #fff,inset 0 -2px 4px rgba(11,90,60,.07)}
 #lens i::after{opacity:0;background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(255,255,255,.3) 45%,rgba(255,255,255,.72));box-shadow:0 8px 24px rgba(7,40,27,.26),0 0 0 .5px rgba(7,40,27,.12),inset 0 2px 2px #fff,inset 2px 0 3px rgba(255,255,255,.9),inset -2px -2px 4px rgba(11,90,60,.16)}
 nav.lift #lens i{transform:scale(1.16,1.2)}nav.lift #lens i::before{opacity:0}nav.lift #lens i::after{opacity:1}
-nav.lift button{color:#2f4038}nav.lift button.near{color:var(--green)}nav.lift button.near svg{transform:scale(1.16)}
+nav.lift button{color:#2f4038}nav.lift button.near{color:var(--green)}
 nav.off #lens i{opacity:.55}
 @media(prefers-reduced-motion:reduce){nav,nav *,nav *::before,nav *::after{transition:none!important}}
-@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){nav{background:#eaf1ed}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:#eaf1ed}}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){nav::before{background:#eaf1ed}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav::before{background:#eaf1ed}}
 </style>
 </head>
 <body>
@@ -922,18 +924,20 @@ Object.assign(A,{
 addEventListener('online',()=>Sync.on&&Sync.state!=='fix'&&Sync.run());document.addEventListener('visibilitychange',()=>{if(Sync.on&&Sync.state!=='fix'&&(!document.hidden||Sync.waiting()||S.live))Sync.run()});
 /* ---------- Glass tab bar ----------
    Tap opens a tab. Hold or slide lifts the glass and it follows the finger. Letting go opens the nearest tab, and sliding up off the bar cancels.
-   While a finger is down the glass moves once per screen frame. On release the phone's graphics chip runs the glide, so drawing the page cannot hold it up.
-   Easing in two steps evens out small jumps in the touch readings. */
-const TABS=['home','play','rounds','clubs','stats'],Bar={g:null,done:0,x:0,to:0,mid:0,raf:0,calm:matchMedia('(prefers-reduced-motion:reduce)'),
+   While a finger is down the glass moves once per screen frame. On release the phone's graphics chip runs the glide, so drawing the page cannot hold it up. */
+const TABS=['home','play','rounds','clubs','stats'],Bar={g:null,done:0,x:0,to:0,last:0,mid:0,gap:0,v:0,raf:0,calm:matchMedia('(prefers-reduced-motion:reduce)'),
   put(x){Bar.x=x;$('#lens').style.transform=`translate3d(${x*100}%,0,0)`},
   glide(i){cancelAnimationFrame(Bar.raf);Bar.raf=0;if(Bar.x===i)return;$('#lens').classList.add('go');Bar.put(i)},
-  tick(now){const dt=Math.min(50,now-Bar.was);Bar.was=now;const k=1-Math.exp(-dt/24);Bar.mid+=(Bar.to-Bar.mid)*k;Bar.put(Bar.calm.matches?Bar.to:Bar.x+(Bar.mid-Bar.x)*k);Bar.raf=requestAnimationFrame(Bar.tick)},
+  /* Slow fingers get smoothing, fast fingers get less and a small lead, so the glass keeps up. gap is the distance to a new spot, closed on its own. */
+  tick(now){const dt=Math.max(1,Math.min(50,now-Bar.was));Bar.was=now;const v=(Bar.to-Bar.last)/dt*1e3;Bar.last=Bar.to;Bar.v+=(v-Bar.v)*(1-Math.exp(-dt/40));
+    const s=Math.abs(Bar.v);Bar.mid+=(Bar.to-Bar.mid)*(1-Math.exp(-dt*.00628*Math.min(11,4+s*s*.3)));Bar.gap*=Math.exp(-dt/45);Bar.put(Bar.calm.matches?Bar.to:Bar.mid+Bar.v*.01*Math.min(1,s*s/36)+Bar.gap);Bar.raf=requestAnimationFrame(Bar.tick)},
+  seek(x){Bar.to=Bar.last=Bar.mid=x;Bar.v=0;Bar.gap=Bar.x-x},
   rest(){const n=$('nav');n.classList.remove('lift','off');for(const b of n.querySelectorAll('.near'))b.classList.remove('near');Bar.glide(TABS.indexOf(S.tab))},
   sync(){if(!Bar.g)Bar.rest();else{Bar.lit=null;if(Bar.g.on)Bar.near()}},
   near(){const g=Bar.g,k=g.off?-1:g.i;if(Bar.lit===k)return;Bar.lit=k;$('nav').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('near',i===k))},
   spot(e){const g=Bar.g,x=(e.clientX-g.left)/g.cell-.5;g.i=Math.max(0,Math.min(4,Math.round(x)));g.off=e.clientY<g.top-56;return x<0?x*.25:x>4?4+(x-4)*.25:x},
-  lift(){const g=Bar.g;if(!g||g.on)return;g.on=true;Bar.lit=null;const l=$('#lens');Bar.x=(l.getBoundingClientRect().left-g.left)/g.cell;l.classList.remove('go');Bar.mid=Bar.x;Bar.put(Bar.x);$('nav').classList.add('lift');Bar.move(g.e);Bar.was=performance.now();cancelAnimationFrame(Bar.raf);Bar.raf=requestAnimationFrame(Bar.tick)},
-  move(e){const g=Bar.g,was=g.off,x=Bar.spot(e);if(was!==g.off)$('nav').classList.toggle('off',g.off);Bar.to=g.off?TABS.indexOf(S.tab):x;Bar.near()},
+  lift(){const g=Bar.g;if(!g||g.on)return;g.on=true;Bar.lit=null;const l=$('#lens');Bar.x=(l.getBoundingClientRect().left-g.left)/g.cell;l.classList.remove('go');Bar.put(Bar.x);$('nav').classList.add('lift');Bar.seek(Bar.spot(g.e));Bar.near();Bar.was=performance.now();cancelAnimationFrame(Bar.raf);Bar.raf=requestAnimationFrame(Bar.tick)},
+  move(e){const g=Bar.g,was=g.off,x=Bar.spot(e);if(was!==g.off){$('nav').classList.toggle('off',g.off);Bar.seek(g.off?TABS.indexOf(S.tab):x)}else if(!g.off)Bar.to=x;Bar.near()},
   end(e,cancel){const g=Bar.g;if(!g)return;clearTimeout(g.t);Bar.spot(e);Bar.g=null;Bar.done=performance.now();if(cancel||g.off)return Bar.rest();
     const n=$('nav');n.classList.remove('lift','off');n.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('near',i===g.i));Bar.glide(g.i);Bar.next=TABS[g.i];
     requestAnimationFrame(()=>setTimeout(()=>{if(Bar.next&&!Bar.g){const v=Bar.next;Bar.next=null;A.tab(v)}}))}};
