@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-sPaf1jPD2fyzv+nq5R+2yvcICyGEjY2XYZIylkaqOTo='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-xjDjmlkluqbFMKGQHD/6HpyUuQvU9OJYJkonwmhEXBI='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Hess Golf</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b5a3c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hess Golf">
@@ -57,7 +57,7 @@ nav svg{display:block;margin:0 auto 4px;width:24px;height:24px;fill:none;stroke:
 .step button{width:60px;min-height:56px;border:1.5px solid #8b9c94;border-radius:10px;text-align:center;font-size:20px;font-weight:600}
 .step input{flex:1;min-width:0;width:100%;text-align:center;font-size:28px;border:1.5px solid #8b9c94;border-radius:10px;background:var(--paper)}
 .step input::placeholder{color:#74857d;font-size:16px;opacity:1}
-.hero p{margin-top:8px}.hcpick{display:flex;align-items:center;gap:16px;margin-top:16px}.hcpick .n{font-size:40px;line-height:1}.layout{display:block;width:100%;height:calc(100dvh - 336px);min-height:400px;max-height:560px}#app>.hero:first-child{padding-top:calc(16px + env(safe-area-inset-top))}.row select{min-height:48px}.alt.line{border:1.5px solid var(--green);border-radius:10px;margin-top:16px}.alt:disabled{opacity:.4}.trouble{background:#a92b1d;color:#fff}.pairs input[type=date]{width:100%;min-height:48px;font-family:inherit;font-size:16px;font-weight:600;border:1px solid #7f928a;border-radius:10px;padding:0 8px;background:#fff;color:inherit}.past td{padding:4px 0}.past input{width:72px;height:48px;font-size:20px;text-align:center;border:1px solid #7f928a;border-radius:10px;background:#fff;color:inherit}#hcg{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
+.hero p{margin-top:8px}.hcpick:empty{display:none!important}.hcpick{display:flex;align-items:center;gap:16px;margin-top:16px}.hcpick .n{font-size:40px;line-height:1}.layout{display:block;width:100%;height:calc(100dvh - 336px);min-height:400px;max-height:560px}#app>.hero:first-child{padding-top:calc(16px + env(safe-area-inset-top))}.row select{min-height:48px}.alt.line{border:1.5px solid var(--green);border-radius:10px;margin-top:16px}.alt:disabled{opacity:.4}.trouble{background:#a92b1d;color:#fff}.pairs input[type=date]{width:100%;min-height:48px;font-family:inherit;font-size:16px;font-weight:600;border:1px solid #7f928a;border-radius:10px;padding:0 8px;background:#fff;color:inherit}.past td{padding:4px 0}.past input{width:72px;height:48px;font-size:20px;text-align:center;border:1px solid #7f928a;border-radius:10px;background:#fff;color:inherit}#hcg{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer}
 .holehead{display:flex;align-items:center;justify-content:space-between;background:var(--green);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 8px 16px}
 .holehead .hn{font-size:40px;line-height:1}
 .holehead button{width:60px;height:60px;text-align:center;font-size:28px}
@@ -452,13 +452,13 @@ function hcChart(L){const w=L.slice(-20),n=w.length,all=w.flatMap(x=>[x.d,x.v===
   <polyline points="${pts}" fill="none" stroke="#073f2a" stroke-width="5" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="#8fe3ba" stroke-width="2.500" stroke-linejoin="round"/>
   <text x="30" y="168" font-size="14" fill="#d5e8de">${md(w[0].r.date)}</text>${n>1?`<text x="${n<6?X(n-1)+bw/2:352}" y="168" font-size="14" fill="#d5e8de" text-anchor="end">${md(last(w).r.date)}</text>`:''}
   ${w.map((x,i)=>`<g data-a="hc" data-v="${x.r.id}" role="button" tabindex="0" aria-pressed="${hcAt()===i}" aria-label="${day(x.r.date)}, shot ${total(x.r)}${x.counts?', counts':''}"><rect x="${X(i)-sl/2}" y="0" width="${sl}" height="152" fill="#fff" fill-opacity="0"/></g>`).join('')}<g id="hcsel">${hcMark()}</g></svg>`}
-/* The picked round. Starts on the newest one. */
+/* The picked round. Nothing is picked until a bar is tapped. */
 let HC=null;
-const hcAt=()=>{const i=HC.w.findIndex(x=>x.r.id===S.hc);return i<0?HC.w.length-1:i};
-function hcMark(){const {w,X,Y,bw}=HC,i=hcAt(),x=w[i],a=Y(Math.max(0,x.d)),h=Math.max(2,Y(Math.min(0,x.d))-a),W=132,c=X(i),l=Math.max(0,Math.min(358-W,c-W/2)),y=a-60,p=Math.max(l+14,Math.min(l+W-14,c));
+const hcAt=()=>HC.w.findIndex(x=>x.r.id===S.hc);
+function hcMark(){if(hcAt()<0)return'';const {w,X,Y,bw}=HC,i=hcAt(),x=w[i],a=Y(Math.max(0,x.d)),h=Math.max(2,Y(Math.min(0,x.d))-a),W=132,c=X(i),l=Math.max(0,Math.min(358-W,c-W/2)),y=a-60,p=Math.max(l+14,Math.min(l+W-14,c));
   return`<g pointer-events="none"><rect x="${c-bw/2-3}" y="${a-3}" width="${bw+6}" height="${h+6}" rx="5" fill="none" stroke="#fff" stroke-width="2"/>${x.v===null?'':`<circle cx="${c}" cy="${Y(x.v)}" r="5" fill="#8fe3ba" stroke="#073f2a" stroke-width="2"/>`}</g>
   <g data-a="openRound" data-v="${x.r.id}" role="button" tabindex="0" aria-label="See this round, ${course(x.r.course).name}, ${day(x.r.date)}, shot ${total(x.r)}"><path d="M${p-7} ${y+47}h14l-7 8z" fill="#fff"/><rect x="${l}" y="${y}" width="${W}" height="48" rx="8" fill="#fff"/><text x="${l+12}" y="${y+21}" font-size="16" font-weight="700" fill="#0b2e20">${x.v===null?'No handicap':hcText(x.v)}</text><text x="${l+12}" y="${y+39}" font-size="14" fill="#0b2e20">${day(x.r.date)}</text><path d="M${l+W-15} ${y+19}l5 5-5 5" fill="none" stroke="#0b2e20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`}
-const hcRound=()=>{const {r}=HC.w[hcAt()],o=total(r)-parOf(r);return`<span class="n">${total(r)}</span><div><b>${o?rel(o):'Even'}</b><br>${course(r.course).name}${nineOf(r)?', '+nineOf(r).toLowerCase():''}</div>`};
+const hcRound=()=>{if(hcAt()<0)return'';const {r}=HC.w[hcAt()],o=total(r)-parOf(r);return`<span class="n">${total(r)}</span><div><b>${o?rel(o):'Even'}</b><br>${course(r.course).name}${nineOf(r)?' · '+nineOf(r):''}</div>`};
 function hcPick(id){if(S.hc===id)return;S.hc=id;$('#hcsel').innerHTML=hcMark();$('#hcround').innerHTML=hcRound();document.querySelectorAll('g[data-a=hc]').forEach(g=>g.setAttribute('aria-pressed',g.dataset.v===id))}
 function hcInfo(L){const w=L.slice(-20),k=w.filter(q=>q.counts).length;
   return`<p>${k?`Your lowest ${k===1?'':k+' '}of ${w.length} rounds`:'Finish 54 holes to get a handicap.'}</p><div class="hcpick" id="hcround" aria-live="polite">${hcRound()}</div>`}
@@ -568,9 +568,12 @@ V.shot=()=>{const h=round().holes[S.hole],d=S.draft,i=S.edit,at=lie(h,i),order={
   ${i<h.shots.length?`<button class="alt red" style="margin-top:16px" data-a="delShot">Delete shot</button>`:''}</div>
   <div class="foot"><button class="main" data-a="saveShot" ${need?'disabled':''}>${need||'Save shot'}</button></div>`};
 
-V.rounds=()=>`<div class="top"><h1>Rounds</h1></div><div class="pad">${S.unread?`<p class="soft" style="margin-bottom:16px">${plural(S.unread,'saved round')} could not be read and ${S.unread===1?'is':'are'} not shown.</p>`:''}${S.rounds.length?'':'<p>No rounds yet. Finish one in Play, or add one you already played.</p>'}<button class="alt line" data-a="past">Add a past round</button><button class="alt line" data-a="restore" style="margin-bottom:8px">Bring in 18Birdies rounds</button><button class="row" data-a="sync"><div class="g"><b>GitHub backup</b><span class="soft" data-sync="">${syncLine()}</span></div></button>${byDate(S.rounds).reverse().map(r=>{const n=r.holes.filter(done).length;return`<button class="row" data-a="openRound" data-v="${r.id}"><div class="g"><b>${course(r.course).name}</b><span class="soft">${day(r.date)}, ${r.tee} tees${nineOf(r)?', '+nineOf(r).toLowerCase():''}${n<r.holes.length?', '+plural(n,'hole'):''}</span></div><span class="soft n" style="font-size:20px">${rel(total(r)-parOf(r))}</span><span class="n v">${total(r)}</span></button>`}).join('')}
-  <h2>Backup</h2><p class="soft">${S.saved?`Last backup file ${new Date(S.saved).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}.`:'No backup file yet.'} Anyone who opens the file can read your scores, so keep it somewhere private.</p>
-  <button class="alt line" data-a="backup" ${S.rounds.length?'':'disabled'}>Save a backup file</button><button class="alt line" data-a="restore">Load a backup file</button><input type="file" id="pickfile" accept=".json,application/json" hidden></div>`;
+/* Search looks at the course, the month, the year and the nine. */
+const roundRow=r=>{const n=r.holes.filter(done).length;return`<button class="row" data-a="openRound" data-v="${r.id}"><div class="g"><b>${course(r.course).name}</b><span class="soft">${day(r.date)}, ${r.tee} tees${nineOf(r)?', '+nineOf(r).toLowerCase():''}${n<r.holes.length?', '+plural(n,'hole'):''}</span></div><span class="soft n" style="font-size:20px">${rel(total(r)-parOf(r))}</span><span class="n v">${total(r)}</span></button>`};
+function findRounds(q){const w=words(q).split(' ').filter(Boolean);return byDate(S.rounds).reverse().filter(r=>{const n=words(course(r.course).name),L=(n+' '+words(new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))+' '+words(nineOf(r))).split(' ');return w.every(x=>L.some(y=>/^\d+$/.test(x)&&x.length<3?y===x:y.startsWith(x)))||n.replace(/ /g,'').includes(w.join(''))})}
+function roundList(){if(words(S.rq||'').trim()){const L=findRounds(S.rq);return L.length?`<p class="soft" style="margin-top:16px">${plural(L.length,'round')}</p>`+L.map(roundRow).join(''):'<p class="soft" style="padding:16px 0">No round matches that.</p>'}
+  const L=byDate(S.rounds).reverse();return`<button class="alt line" data-a="past" style="margin-bottom:8px">Add a past round</button><button class="row" data-a="sync"><div class="g"><b>GitHub backup</b><span class="soft" data-sync="">${syncLine()}</span></div></button>${L.length?`<h2>${S.all||L.length<=10?'All rounds':'Last 10 rounds'}</h2>`:''}${(S.all?L:L.slice(0,10)).map(roundRow).join('')}${L.length>10?`<button class="alt line" data-a="allRounds">${S.all?'Show last 10':`See all ${L.length} rounds`}</button>`:''}`}
+V.rounds=()=>`<div class="top"><h1>Rounds</h1></div><div class="pad">${S.unread?`<p class="soft" style="margin-bottom:16px">${plural(S.unread,'saved round')} could not be read and ${S.unread===1?'is':'are'} not shown.</p>`:''}${S.rounds.length?`<input class="find" style="margin-top:0" id="rfind" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="Search course, month or year" aria-label="Search rounds" value="${words(S.rq||'')}">`:'<p>No rounds yet. Finish one in Play, or add one you already played.</p>'}<div id="rlist">${roundList()}</div><input type="file" id="pickfile" accept=".json,application/json" hidden></div>`;
 V.import18=()=>{const m=S.import,by=COURSES.map(c=>({c,L:m.ready.filter(x=>x.course===c.id)})).filter(q=>q.L.length),oth=Object.entries(m.other).sort((a,b)=>b[1]-a[1]),n=m.ready.length,guess=m.ready.filter(x=>!x.sure&&x.sc.length===9),odd=m.ready.filter(x=>x.odd&&x.sc.length===18).length;
   return`<div class="top" style="padding-bottom:0"><button class="back" data-a="close18">Cancel</button><h1>18Birdies rounds</h1></div><div class="pad">
   <p style="margin-top:8px">Found ${plural(m.total,'round')}. ${n?`${n===1?'One is':n+' are'} ready to add.`:'None are ready to add.'}</p>
@@ -684,10 +687,6 @@ addEventListener('pagehide',()=>Store.save());document.addEventListener('visibil
 
 /* ---------- Backup file ---------- */
 const today=()=>{const n=new Date(),p=x=>String(x).padStart(2,'0');return`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}`};
-async function saveBackup(){const f=new File([JSON.stringify({app:'golf',v:1,saved:today(),rounds:S.rounds,lm:S.lm})],`golf-backup-${today()}.json`,{type:'application/json'});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return;return note('That did not save','Your phone could not make the file. Your rounds are still here.')}}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
-  S.saved=Date.now();draw();say('Backup file made')}
 function readBackup(d){if(!d||d.app!=='golf'||!Array.isArray(d.rounds)||d.rounds.length>5000)return null;
   const ok=d.rounds.map(cleanRound).filter(Boolean),have=new Map(S.rounds.map(r=>[r.id,r])),add=ok.filter(r=>!have.has(r.id)),newer=ok.filter(r=>have.has(r.id)&&r.at>(have.get(r.id).at||0)&&plain(r)!==plain(have.get(r.id)));
   return{add,newer,same:ok.length-add.length-newer.length,bad:d.rounds.length-ok.length,lm:cleanLm(d.lm)}}
@@ -738,9 +737,11 @@ function make18(x,tee){const c=course(x.course),n=x.sc.length,part=n===18?'all':
 /* ---------- Actions ---------- */
 const ICON={home:'<path d="M4 11l8-7 8 7v9H4z"/>',play:'<path d="M7 21V3l11 4.500L7 12"/>',rounds:'<path d="M5 3h14v18H5zM5 9h14M12 9v12"/>',stats:'<path d="M5 20V11M12 20V4M19 20v-6"/>',clubs:'<path d="M15 3L10 18c-.5 2-6 3-6 0 0-2 3-2 6 0"/>'};
 let draws=0;
-function draw(top){draws++;const sx=$('.scroll')?.scrollLeft;const v=S.view||S.tab;$('#app').innerHTML=(v==='home'||v==='play'||v==='rounds'||v==='clubs'||v==='stats'?(DEMO?'<div class="sample">'+(S.mine?'Preview with your 18Birdies rounds':'Preview with made up rounds')+'. Nothing is saved.</div>':''):'')+'<div id="syncbar">'+(v==='hole'||v==='shot'||v==='sync'?'':syncBar())+'</div>'+(S.trouble?'<div class="sample trouble" role="alert">Your last change is not saved on this phone yet. Keep the app open and make a backup file from Rounds.</div>':'')+V[v]();
+function edge(){const e=document.elementsFromPoint(innerWidth/2,14).find(x=>x.closest('#app')),c=e?.closest('.trouble')?'#a92b1d':e?.closest('.hero,.sample,.holetop,.layout')?'#0b5a3c':'#ffffff';if(edge.c===c||$('#ask').innerHTML)return;edge.c=c;$('#edge').style.backgroundColor=c;$('meta[name=theme-color]')?.setAttribute('content',c)}
+addEventListener('scroll',edge,{passive:true});
+function draw(top){draws++;const sx=$('.scroll')?.scrollLeft;const v=S.view||S.tab;$('#app').innerHTML=(v==='home'||v==='play'||v==='rounds'||v==='clubs'||v==='stats'?(DEMO?'<div class="sample">'+(S.mine?'Preview with your 18Birdies rounds':'Preview with made up rounds')+'. Nothing is saved.</div>':''):'')+'<div id="syncbar">'+(v==='hole'||v==='shot'||v==='sync'?'':syncBar())+'</div>'+(S.trouble?'<div class="sample trouble" role="alert">Your last change is not saved on this phone yet. Keep the app open until this message goes away.</div>':'')+V[v]();
   $('#nav').innerHTML=['home','play','rounds','clubs','stats'].map(t=>`<button data-a="tab" data-v="${t}" ${S.tab===t?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg>${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
-  if(top)scrollTo(0,0);else if(sx&&$('.scroll'))$('.scroll').scrollLeft=sx;Bar.sync();Store.save();Sync.look()}
+  if(top)scrollTo(0,0);else if(sx&&$('.scroll'))$('.scroll').scrollLeft=sx;Bar.sync();edge();Store.save();Sync.look()}
 let yes=null;
 function ask(title,text,label,fn){yes=fn;$('#ask').innerHTML=`<div class="ask" role="dialog" aria-modal="true" aria-label="${title}"><div><h1 style="font-size:20px">${title}</h1><p>${text}</p><button class="main" data-a="yes">${label}</button><button class="alt" data-a="no">Keep it</button></div></div>`;$('#ask .alt').focus()}
 // The next yardage to the pin tells us how far the last shot went.
@@ -753,7 +754,7 @@ function setLeft(h,i,pin){const s=h.shots[i],a=from(h,i);s.left=pin;if(s.typed||
   s.dist=Math.max(1,Math.round(s.aim==='green'&&s.miss==='long'?a+pin:s.aim==='green'&&['left','right'].includes(s.miss)?Math.hypot(a,pin):Math.abs(a-pin)))}
 function chipPin(h,v){const m=mainShots(h),i=m.length-1,f=h.shots.filter(s=>s.fast);if(v)setLeft(h,i,v);else m[i].left=null;f.slice(0,-1).forEach(s=>{s.left=v})}
 const A={
- tab:v=>{S.tab=v;S.view=null;if(v==='play'&&S.live){S.rid=S.live.id}draw(1)},
+ tab:v=>{const back=v==='rounds'&&S.view==='round',y=S.ry;S.hc=null;if(!back){S.all=false;S.rq=''}S.tab=v;S.view=null;if(v==='play'&&S.live){S.rid=S.live.id}draw(1);if(back&&y)scrollTo(0,y)},
  pickCourse:v=>{S.course=v;S.tee=Object.keys(course(v).tees)[0];S.part=partFor(course(v),S.part);draw()},
  tee:v=>{S.tee=v;draw()},
  part:v=>{S.part=v;draw()},
@@ -769,7 +770,7 @@ const A={
    S.rounds.some(r=>r.date===p.date&&r.course===p.course)?ask('Is this a second round?',`You already have a round at ${course(p.course).name} on that day.`,'Save it too',go):go()},
  close18:()=>{S.import=null;S.view=null;draw(1)},half18:(v,k)=>{const x=S.import.ready[+v];x.o=x.o.map((_,i)=>i+(+k?10:1));draw()},
  add18:()=>{const m=S.import,L=m.ready.map(x=>make18(x,tee18(x,m.tee[x.course]))).filter(Boolean);if(DEMO&&!S.mine){S.rounds=[];S.live=null;S.mine=true}S.rounds.push(...L);S.import=null;S.view=null;S.hc=null;S.tab='home';draw(1);say(plural(L.length,'round')+' added')},
- backup:()=>{saveBackup()},restore:()=>$('#pickfile').click(),
+ allRounds:()=>{S.all=!S.all;draw(S.all?0:1)},
  solo:()=>{const r=round();r.solo=!r.solo;draw()},
  where:v=>{const q=v+'_'+S.oq.split('_')[1];S.oq=ODDS[q]?q:v+'_hit';S.club_=S.at_=S.slope_='any';draw()},
  hc:hcPick,
@@ -809,7 +810,7 @@ nudge:v=>{const d=S.draft,x=d.x===null?0:d.x*3,y=d.x===null?0:d.y*3;place(d,x+(v
 if(!n)return ask('No finished holes yet','Discard this round, or go back and add a score.','Discard round',()=>{S.live=null;S.view=null;draw(1)});
    const end=()=>{S.rounds.push(r);S.live=null;S.tab='rounds';S.view='round';S.rid=r.id;draw(1);say('Round finished')};
    n<r.holes.length?ask(`Finish with ${plural(n,'hole')}?`,'It will show in your rounds and stats but not count toward your handicap.','Finish round',end):end()},
- openRound:v=>{S.tab='rounds';S.view='round';S.rid=v;draw(1)},
+ openRound:v=>{S.ry=S.tab==='rounds'&&!S.view?scrollY:0;S.tab='rounds';S.view='round';S.rid=v;draw(1)},
  editHole:v=>{S.hole=+v;S.view='hole';draw(1)},
  delRound:()=>ask('Delete this round?','It will also leave your stats and handicap.','Delete round',()=>{const id=S.rid;if(Sync.on){S.gone[id]=Date.now();Sync.put('gone',S.gone).catch(()=>{})}S.rounds=S.rounds.filter(r=>r.id!==id);S.view=null;draw(1)}),
  club:v=>{S.clubId=v;S.view='club';draw(1)},
@@ -819,9 +820,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('#aim');if(!a)ret
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&yes)A.no();if((e.key==='Enter'||e.key===' ')&&e.target.matches('g[data-a]')){e.preventDefault();A[e.target.dataset.a](e.target.dataset.v)}});
 let slide=null;
 const slideTo=e=>{const b=$('#hcg').getBoundingClientRect(),i=Math.floor(((e.clientX-b.left)*358/b.width-30)/HC.sl);hcPick(HC.w[Math.max(0,Math.min(HC.w.length-1,i))].r.id)};
-document.addEventListener('pointerdown',e=>{const g=e.target.closest('#hcg');if(!g||!e.isPrimary||e.button)return;slide={id:e.pointerId,x:e.clientX,on:false};g.setPointerCapture?.(e.pointerId);if(!e.target.closest('[data-a=openRound]')){slide.on=true;slideTo(e)}else g.releasePointerCapture?.(e.pointerId)});
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('#hcg');if(!g||!e.isPrimary||e.button)return;slide={id:e.pointerId,x:e.clientX,on:false};});
 document.addEventListener('pointermove',e=>{if(!slide||e.pointerId!==slide.id||!$('#hcg'))return;if(!slide.on){if(Math.abs(e.clientX-slide.x)<6)return;slide.on=true;$('#hcg').setPointerCapture?.(e.pointerId)}slideTo(e)});
 for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>{slide=null});
+/* A tap on the graph should not leave a focus outline. Keyboard focus still shows one. */
+document.addEventListener('mousedown',e=>{if(e.target.closest('#hcg'))e.preventDefault()});
+/* A tap anywhere else puts the graph back to nothing picked. */
+document.addEventListener('click',e=>{if(S.hc&&S.tab==='home'&&!S.view&&!e.target.closest('#hcg,#hcround,nav'))hcPick(null)});
+document.addEventListener('input',e=>{if(e.target.id==='rfind'){S.rq=e.target.value;$('#rlist').innerHTML=roundList()}});
 document.addEventListener('input',e=>{if(e.target.id==='find')$('#found').innerHTML=findCourses(e.target.value)});
 document.addEventListener('input',e=>{const k=e.target.dataset.in;if(!k)return;const v=parseInt(e.target.value.replace(/\D/g,''),10);e.target.value=v||'';if(k==='chipPin')return chipPin(round().holes[S.hole],v||null);(k==='ft'?round().holes[S.hole]:S.draft)[k]=v||null;if(k==='dist')S.draft.typed=!!v});
 document.addEventListener('input',e=>{const z=e.target.dataset;if(!z.pk)return;const d=e.target.value.replace(/\D/g,''),v=d===''?null:+d,p=S.past,o=p.v[z.ph]=p.v[z.ph]||{};e.target.value=d;if(z.pk==='score')o.score=v||null;else o.putts=v;if(!o.score&&o.putts==null)delete p.v[z.ph];pastState();
