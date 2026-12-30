@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-UEfZbk5qbzWtluKLaFSsSUdrcZcs9hD9FEpLUHMFmew='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-0sw3yRnXT4SLWyvLITEgGYtCqOYzpx6QJCzVFswyB+U='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Hess Golf</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b5a3c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hess Golf">
@@ -784,7 +784,7 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 function edge(){const e=document.elementsFromPoint(innerWidth/2,14).find(x=>x.closest('#app')),c=e?.closest('.trouble')?'#a92b1d':e?.closest('.hero,.sample,.holetop,.layout,.look .top')?'#0b5a3c':'#ffffff';if(edge.c===c||$('#ask').innerHTML)return;edge.c=c;$('#edge').style.backgroundColor=c;$('meta[name=theme-color]')?.setAttribute('content',c)}
 addEventListener('scroll',edge,{passive:true});
 function draw(top){draws++;$('#app').classList.toggle('look',LOOK.includes(S.view||S.tab));const sx=$('.scroll')?.scrollLeft;const v=S.view||S.tab;$('#app').innerHTML=(v==='home'||v==='play'||v==='rounds'||v==='clubs'||v==='stats'?(DEMO?'<div class="sample">'+(S.mine?'Preview with your 18Birdies rounds':'Preview with made up rounds')+'. Nothing is saved.</div>':''):'')+'<div id="syncbar">'+(v==='hole'||v==='shot'||v==='sync'?'':syncBar())+'</div>'+(S.trouble?'<div class="sample trouble" role="alert">Your last change is not saved on this phone yet. Keep the app open until this message goes away.</div>':'')+V[v]();
-  $('#nav').innerHTML=['home','play','rounds','clubs','stats'].map(t=>`<button data-a="tab" data-v="${t}" ${S.tab===t?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg>${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
+  $('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-v="${t}" ${S.tab===t?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg>${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
   if(top)scrollTo(0,0);else if(sx&&$('.scroll'))$('.scroll').scrollLeft=sx;cards();Bar.sync();edge();Store.save();Sync.look()}
 let yes=null;
 function ask(title,text,label,fn){yes=fn;$('#ask').innerHTML=`<div class="ask" role="dialog" aria-modal="true" aria-label="${title}"><div><h1 style="font-size:20px">${title}</h1><p>${text}</p><button class="main" data-a="yes">${label}</button><button class="alt" data-a="no">Keep it</button></div></div>`;$('#ask .alt').focus()}
@@ -964,7 +964,7 @@ addEventListener('online',()=>Sync.on&&Sync.state!=='fix'&&Sync.run());document.
 /* ---------- Glass tab bar ----------
    Tap opens a tab. Hold or slide lifts the glass and it follows the finger. Letting go opens the nearest tab, and sliding up off the bar cancels.
    While a finger is down the glass moves once per screen frame. On release the phone's graphics chip runs the glide, so drawing the page cannot hold it up. */
-const TABS=['home','play','rounds','clubs','stats'],Bar={g:null,done:0,x:0,to:0,last:0,mid:0,gap:0,v:0,raf:0,calm:matchMedia('(prefers-reduced-motion:reduce)'),
+const TABS=['home','stats','play','clubs','rounds'],Bar={g:null,done:0,x:0,to:0,last:0,mid:0,gap:0,v:0,raf:0,calm:matchMedia('(prefers-reduced-motion:reduce)'),
   put(x){Bar.x=x;$('#lens').style.transform=`translate3d(${x*100}%,0,0)`},
   glide(i){cancelAnimationFrame(Bar.raf);Bar.raf=0;if(Bar.x===i)return;$('#lens').classList.add('go');Bar.put(i)},
   /* Slow fingers get smoothing, fast fingers get less and a small lead, so the glass keeps up. gap is the distance to a new spot, closed on its own. */
