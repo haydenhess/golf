@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-naZ2H69Gm8gDX5T5a02QLq611ybmtIb0Tjav6qgv5mw='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-sPaf1jPD2fyzv+nq5R+2yvcICyGEjY2XYZIylkaqOTo='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Hess Golf</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b5a3c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hess Golf">
@@ -131,10 +131,27 @@ h2{margin:32px 0 8px}.lab{margin:24px 0 8px}
 .pairs.both{display:grid;grid-template-columns:1fr 1fr}.odds{margin-top:16px}
 .pairs select{padding:0 8px}.pairs label{min-width:0}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav,.foot{background:#fff}}
+/* ---------- Glass tab bar ---------- */
+:root{--gap:max(16px,calc(env(safe-area-inset-bottom) - 10px));--bar:calc(var(--gap) + 80px)}
+#app{padding-bottom:calc(var(--bar) + 16px)}#app:has(.foot){padding-bottom:0}
+.foot{bottom:0;padding-bottom:var(--bar)}
+nav{left:16px;right:16px;bottom:var(--gap);max-width:398px;height:64px;margin:0 auto;padding:4px;border:0;border-radius:32px;background:linear-gradient(180deg,rgba(238,244,241,.74),rgba(226,235,230,.82));-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:0 8px 32px rgba(7,40,27,.2),0 0 0 .5px rgba(7,40,27,.16),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.55);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+nav div{position:relative;max-width:none;height:56px;margin:0}
+nav button{min-height:56px;padding:0;border:0;color:#2f4038;transition:color .15s;-webkit-tap-highlight-color:transparent}
+nav button svg{margin-bottom:0;transition:transform .25s cubic-bezier(.2,1.3,.4,1)}nav button[aria-current]{color:var(--green)}
+#lens{position:absolute;top:4px;left:4px;width:calc((100% - 8px)/5);height:56px;transform:translateX(calc(var(--x,0)*100%));transition:transform .45s cubic-bezier(.25,1.25,.4,1)}
+#lens i{display:block;height:100%;border-radius:28px;background:linear-gradient(155deg,rgba(255,255,255,.98),rgba(255,255,255,.6) 48%,rgba(255,255,255,.86));box-shadow:0 1px 4px rgba(7,40,27,.16),0 0 0 .5px rgba(7,40,27,.08),inset 0 1px 1px #fff,inset 0 -2px 4px rgba(11,90,60,.07);transition:transform .3s cubic-bezier(.2,1.3,.4,1),box-shadow .25s,background .25s}
+nav.lift{transform:scale(1.02)}nav.lift #lens{transition-duration:.12s;transition-timing-function:ease-out}
+nav.lift #lens i{transform:scale(1.16,1.2);background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(255,255,255,.3) 45%,rgba(255,255,255,.72));box-shadow:0 8px 24px rgba(7,40,27,.26),0 0 0 .5px rgba(7,40,27,.12),inset 0 2px 2px #fff,inset 2px 0 3px rgba(255,255,255,.9),inset -2px -2px 4px rgba(11,90,60,.16)}
+nav.lift button{color:#2f4038}nav.lift button.near{color:var(--green)}nav.lift button.near svg{transform:scale(1.16)}
+nav.off #lens i{opacity:.55}nav.still,nav.still *{transition:none!important}
+@media(prefers-reduced-motion:reduce){nav,nav *{transition:none!important}nav.lift{transform:none}}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){nav{background:#eaf1ed}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:#eaf1ed}}
 </style>
 </head>
 <body>
-<div id="edge" aria-hidden="true"></div><div id="app"></div><nav aria-label="Main"><div id="nav"></div></nav><div id="ask"></div>
+<div id="edge" aria-hidden="true"></div><div id="app"></div><nav aria-label="Main"><span id="lens" aria-hidden="true"><i></i></span><div id="nav"></div></nav><div id="ask"></div>
 <div class="sr" role="status" id="say"></div>
 <script>
 'use strict';
@@ -723,7 +740,7 @@ const ICON={home:'<path d="M4 11l8-7 8 7v9H4z"/>',play:'<path d="M7 21V3l11 4.50
 let draws=0;
 function draw(top){draws++;const sx=$('.scroll')?.scrollLeft;const v=S.view||S.tab;$('#app').innerHTML=(v==='home'||v==='play'||v==='rounds'||v==='clubs'||v==='stats'?(DEMO?'<div class="sample">'+(S.mine?'Preview with your 18Birdies rounds':'Preview with made up rounds')+'. Nothing is saved.</div>':''):'')+'<div id="syncbar">'+(v==='hole'||v==='shot'||v==='sync'?'':syncBar())+'</div>'+(S.trouble?'<div class="sample trouble" role="alert">Your last change is not saved on this phone yet. Keep the app open and make a backup file from Rounds.</div>':'')+V[v]();
   $('#nav').innerHTML=['home','play','rounds','clubs','stats'].map(t=>`<button data-a="tab" data-v="${t}" ${S.tab===t?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg>${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
-  if(top)scrollTo(0,0);else if(sx&&$('.scroll'))$('.scroll').scrollLeft=sx;Store.save();Sync.look()}
+  if(top)scrollTo(0,0);else if(sx&&$('.scroll'))$('.scroll').scrollLeft=sx;Bar.sync();Store.save();Sync.look()}
 let yes=null;
 function ask(title,text,label,fn){yes=fn;$('#ask').innerHTML=`<div class="ask" role="dialog" aria-modal="true" aria-label="${title}"><div><h1 style="font-size:20px">${title}</h1><p>${text}</p><button class="main" data-a="yes">${label}</button><button class="alt" data-a="no">Keep it</button></div></div>`;$('#ask .alt').focus()}
 // The next yardage to the pin tells us how far the last shot went.
@@ -894,6 +911,25 @@ Object.assign(A,{
  syncOff:()=>ask('Disconnect this phone?','Your rounds stay on this phone and on GitHub. New ones will not be backed up until you connect again.','Disconnect',async()=>{await Sync.off();draw(1)}),
  async syncKey(){if(DEMO)return note('This is the preview','Backup works in the real app. Do not paste a key here.');const t=$('#gkey').value.trim();S.link={busy:true};draw();try{await Sync.connect(await Sync.check(t));S.link=null;if(S.view==='sync')draw(1);return say('Backup is on')}catch(e){S.link={err:e.message==='No signal.'?'Could not reach GitHub. Check your signal and try again.':e.message}}if(S.view==='sync')draw(1)}});
 addEventListener('online',()=>Sync.on&&Sync.state!=='fix'&&Sync.run());document.addEventListener('visibilitychange',()=>{if(Sync.on&&Sync.state!=='fix'&&(!document.hidden||Sync.waiting()||S.live))Sync.run()});
+/* ---------- Glass tab bar ----------
+   Tap opens a tab. Hold or slide lifts the glass and it follows the finger. Letting go opens the nearest tab, and sliding up off the bar cancels. */
+const TABS=['home','play','rounds','clubs','stats'],Bar={at:null,g:null,done:0,
+  put(x){$('nav').style.setProperty('--x',x)},
+  rest(){const n=$('nav');n.classList.remove('lift','off');for(const b of n.querySelectorAll('.near'))b.classList.remove('near');Bar.put(TABS.indexOf(S.tab))},
+  sync(){if(!Bar.g)Bar.rest();else Bar.near()},
+  near(){const g=Bar.g;if(g?.on)$('nav').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('near',!g.off&&i===g.i))},
+  spot(e){const r=$('nav').getBoundingClientRect(),c=(r.width-8)/5,x=(e.clientX-r.left-4)/c-.5,g=Bar.g;g.i=Math.max(0,Math.min(4,Math.round(x)));g.off=e.clientY<r.top-56;return x<0?x*.25:x>4?4+(x-4)*.25:x},
+  lift(){const g=Bar.g;if(!g||g.on)return;g.on=true;$('nav').classList.add('lift');Bar.move(g.e)},
+  move(e){const g=Bar.g,x=Bar.spot(e);$('nav').classList.toggle('off',g.off);Bar.put(g.off?TABS.indexOf(S.tab):x);Bar.near()},
+  end(e,cancel){const g=Bar.g;if(!g)return;clearTimeout(g.t);Bar.spot(e);Bar.g=null;Bar.done=performance.now();if(cancel||g.off)return Bar.rest();A.tab(TABS[g.i]);Bar.rest()}};
+{const n=$('nav');
+n.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button||Bar.g)return;Bar.g={id:e.pointerId,x:e.clientX,y:e.clientY,e,i:0,off:false,on:false,t:setTimeout(Bar.lift,140)};n.setPointerCapture?.(e.pointerId)});
+n.addEventListener('pointermove',e=>{const g=Bar.g;if(!g||e.pointerId!==g.id)return;g.e=e;if(!g.on&&Math.hypot(e.clientX-g.x,e.clientY-g.y)>6)Bar.lift();else if(g.on)Bar.move(e)});
+n.addEventListener('pointerup',e=>{if(e.pointerId===Bar.g?.id)Bar.end(e)});n.addEventListener('pointercancel',e=>{if(e.pointerId===Bar.g?.id)Bar.end(e,true)});
+n.addEventListener('contextmenu',e=>e.preventDefault());
+/* The finger already opened the tab, so the click that follows it is dropped. Keyboard and VoiceOver clicks still work. */
+document.addEventListener('click',e=>{if(e.target.closest('nav')&&performance.now()-Bar.done<600){e.stopPropagation();e.preventDefault()}},true);
+n.classList.add('still');requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('still')))}
 if(DEMO)draw(1);else Store.load().then(()=>{Sync.start().then(()=>draw())}).catch(()=>{Store.db=null;S.trouble=true}).finally(()=>draw(1));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
