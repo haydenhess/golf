@@ -157,10 +157,10 @@ nav.off #lens i{opacity:.55}
    Real blur is only on the pieces that float. Cards get the same look from edges, light and shadow, so long lists still scroll smoothly. */
 #app.look{position:relative;z-index:0;background:none}
 #app.look::before{content:"";position:fixed;inset:0;z-index:-1;max-width:430px;margin:0 auto;background:radial-gradient(70% 34% at 100% 52%,rgba(120,200,158,.42),transparent),radial-gradient(80% 36% at 0 88%,rgba(150,212,196,.4),transparent),linear-gradient(180deg,#dcebe2,#edf5f0 60%,#e2efe8)}
-.look .top,.look .hero{border-radius:0 0 28px 28px;box-shadow:0 8px 24px rgba(7,40,27,.16);padding-bottom:24px}
-.look .top{background:radial-gradient(90% 80% at 100% 70%,#1b7450 0,var(--green) 100%) var(--green);color:#fff}.look .top .soft{color:#d5e8de}
-.look .hero:has(+.pad>.glass:first-child),.look .top:has(+.pad>.find:first-child){padding-bottom:48px}
-.look .pad{padding-top:24px}.look .pad>.glass:first-child,.look .pad>.find:first-child{position:relative;margin-top:-48px!important}
+.look .top,.look .hero{box-shadow:0 8px 24px rgba(7,40,27,.16);padding-bottom:24px}
+.look .top,.look .hero{background:linear-gradient(180deg,var(--green),rgba(11,90,60,0) 96px),radial-gradient(90% 70% at 100% 76%,#1b7450 0,var(--green) 100%) var(--green)}
+.look .top{color:#fff}.look .top .soft{color:#d5e8de}
+.look .pad{padding-top:24px}.look .pad>.glass:first-child,.look .pad>.find:first-child{margin-top:0!important}
 .look .pad>h2:first-child,.look .pad>.pairs:first-child{margin-top:0!important}
 .look .top .hcpick b,.look .hero .hcpick b{font-weight:600}
 .glass{margin-top:16px;padding:0 16px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(255,255,255,.78) 60%,rgba(255,255,255,.88));box-shadow:0 8px 24px rgba(7,40,27,.09),0 0 0 .5px rgba(7,40,27,.1),inset 0 1px 1px #fff,inset 0 0 0 1px rgba(255,255,255,.7)}
@@ -174,7 +174,7 @@ h2+.glass{margin-top:8px}
 .look .chips button[aria-pressed=true]{background:linear-gradient(180deg,#12704a,var(--green)) var(--green);box-shadow:0 4px 12px rgba(7,63,42,.3),inset 0 1px 1px rgba(255,255,255,.4);color:#fff}
 .look .top .scroll{margin-top:16px;padding:4px 16px}
 .look .top .scroll button{border:0;border-radius:24px;color:#fff;background:linear-gradient(170deg,rgba(255,255,255,.22),rgba(255,255,255,.1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),inset 0 1px 1px rgba(255,255,255,.3)}
-.look .top .scroll button[aria-pressed=true]{background:linear-gradient(170deg,#fff,#e6f3ec) #fff;color:var(--green);box-shadow:0 4px 12px rgba(4,30,20,.3)}
+.look .top .scroll button[aria-pressed=true]{background:linear-gradient(170deg,#fff,#e6f3ec) #fff;color:var(--green);box-shadow:0 1px 3px rgba(4,30,20,.3)}
 .look .main{border-radius:16px;box-shadow:0 8px 16px rgba(7,63,42,.24),inset 0 1px 1px rgba(255,255,255,.3)}
 .look .foot{border-top:0;background:linear-gradient(180deg,rgba(232,243,237,0),rgba(232,243,237,.94) 24px);-webkit-backdrop-filter:none;backdrop-filter:none}
 .look .tiles div{border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.08));box-shadow:inset 0 1px 1px rgba(255,255,255,.3)}
@@ -182,10 +182,12 @@ h2+.glass{margin-top:8px}
 .look .chips button,.look .main,.look .alt.line,.look .scroll button,.glass>button.row>*{transition:transform .18s cubic-bezier(.2,1.3,.4,1)}
 .look .chips button:active,.look .main:active,.look .alt.line:active,.look .scroll button:active{transform:scale(.96)}.glass>button.row:active>*{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.look button,.look button *{transition:none!important;transform:none!important}}
-@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.glass,.look .chips button:not([aria-pressed=true]),.look select{background:#fff}}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.glass,.look .chips button:not([aria-pressed=true]){background:#fff}}
 .glass .data td+td{padding-left:8px}
 @media(max-width:359px){.glass.solid{padding:8px 4px 0}.glass.solid .card th:first-child{width:40px;min-width:40px}.glass.solid .mk{min-width:23px}}
 #app.look{overflow-x:clip}
+/* iPhone ignores the height of its own dropdowns, so these are drawn here with their own arrow. */
+.look select{-webkit-appearance:none;appearance:none;height:48px;padding:0 32px 0 16px!important;background:linear-gradient(45deg,transparent 50%,var(--green) 50%) right 20px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--green) 50%) right 14px center/6px 6px no-repeat,linear-gradient(170deg,rgba(255,255,255,.98),rgba(255,255,255,.8))}
 </style>
 </head>
 <body>
