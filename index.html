@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-0sw3yRnXT4SLWyvLITEgGYtCqOYzpx6QJCzVFswyB+U='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-1MUTRXIaZqx6iUALP+mAcntcIN1uI98sz5B8P1kPodE='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Hess Golf</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b5a3c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hess Golf">
@@ -612,7 +612,7 @@ V.shot=()=>{const h=round().holes[S.hole],d=S.draft,i=S.edit,at=lie(h,i),order={
 const roundRow=r=>{const n=r.holes.filter(done).length;return`<button class="row" data-a="openRound" data-v="${r.id}"><div class="g"><b>${course(r.course).name}</b><span class="soft">${day(r.date)}, ${r.tee} tees${nineOf(r)?', '+nineOf(r).toLowerCase():''}${n<r.holes.length?', '+plural(n,'hole'):''}</span></div><span class="soft n" style="font-size:20px">${rel(total(r)-parOf(r))}</span><span class="n v">${total(r)}</span></button>`};
 function findRounds(q){const w=words(q).split(' ').filter(Boolean);return byDate(S.rounds).reverse().filter(r=>{const n=words(course(r.course).name),L=(n+' '+words(new Date(r.date+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}))+' '+words(nineOf(r))).split(' ');return w.every(x=>L.some(y=>/^\d+$/.test(x)&&x.length<3?y===x:y.startsWith(x)))||n.replace(/ /g,'').includes(w.join(''))})}
 function roundList(){if(words(S.rq||'').trim()){const L=findRounds(S.rq);return L.length?`<p class="soft" style="margin-top:16px">${plural(L.length,'round')}</p>`+L.map(roundRow).join(''):'<p class="soft" style="padding:16px 0">No round matches that.</p>'}
-  const L=byDate(S.rounds).reverse();return`<button class="alt line" data-a="past" style="min-height:48px;padding:8px 16px">Add a past round</button>${L.length?`<h2>${S.all||L.length<=10?'All rounds':'Last 10 rounds'}</h2>`:''}${(S.all?L:L.slice(0,10)).map(roundRow).join('')}${L.length>10?`<button class="alt line" data-a="allRounds">${S.all?'Show last 10':`See all ${L.length} rounds`}</button>`:''}<div style="height:16px"></div><button class="row" data-a="sync"><div class="g"><b>GitHub backup</b><span class="soft" data-sync="">${syncLine()}</span></div></button>`}
+  const L=byDate(S.rounds).reverse();return`<button class="alt line" data-a="past" style="min-height:48px;padding:8px 16px">Add a past round</button>${L.length?`<h2>${S.all||L.length<=10?'All rounds':'Last 10 rounds'}</h2>`:''}${(S.all?L:L.slice(0,10)).map(roundRow).join('')}${L.length>10?`<button class="alt line" data-a="allRounds">${S.all?'Show last 10':`See all ${L.length} rounds`}</button>`:''}<div style="height:16px"></div><button class="row" data-a="sync"><div class="g"><b>GitHub backup</b><span class="soft" data-sync="">${syncLine()}</span></div></button><button class="row" data-a="loc"><div class="g"><b>Location test</b><span class="soft">See how accurate your phone is</span></div></button>`}
 const lead=(v,l,sub)=>`<div class="hcpick"><span class="n">${v}</span><div><b>${l}</b><br><span class="soft">${sub}</span></div></div>`;
 V.rounds=()=>`<div class="top"><h1>Rounds</h1>${(L=>L.length?lead(avg(L.map(total)).toFixed(1),'Average score',plural(L.length,'full round')):'')(S.rounds.filter(r=>r.holes.length===18&&r.holes.every(done)))}</div><div class="pad">${S.unread?`<p class="soft" style="margin-bottom:16px">${plural(S.unread,'saved round')} could not be read and ${S.unread===1?'is':'are'} not shown.</p>`:''}${S.rounds.length?`<input class="find" style="margin-top:0" id="rfind" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="Search course, month or year" aria-label="Search rounds" value="${words(S.rq||'')}">`:'<p>No rounds yet. Finish one in Play, or add one you already played.</p>'}<div id="rlist">${roundList()}</div><input type="file" id="pickfile" accept=".json,application/json" hidden></div>`;
 V.import18=()=>{const m=S.import,by=COURSES.map(c=>({c,L:m.ready.filter(x=>x.course===c.id)})).filter(q=>q.L.length),oth=Object.entries(m.other).sort((a,b)=>b[1]-a[1]),n=m.ready.length,guess=m.ready.filter(x=>!x.sure&&x.sc.length===9),odd=m.ready.filter(x=>x.odd&&x.sc.length===18).length;
@@ -778,12 +778,12 @@ function make18(x,tee){const c=course(x.course),n=x.sc.length,part=n===18?'all':
 /* ---------- Actions ---------- */
 const ICON={home:'<path d="M4 11l8-7 8 7v9H4z"/>',play:'<path d="M7 21V3l11 4.500L7 12"/>',rounds:'<path d="M5 3h14v18H5zM5 9h14M12 9v12"/>',stats:'<path d="M5 20V11M12 20V4M19 20v-6"/>',clubs:'<path d="M15 3L10 18c-.5 2-6 3-6 0 0-2 3-2 6 0"/>'};
 let draws=0;
-const LOOK=['home','play','rounds','clubs','stats','round','club'];
+const LOOK=['home','play','rounds','clubs','stats','round','club','loc'];
 function cards(){if(!$('#app').classList.contains('look'))return;for(const box of document.querySelectorAll('.pad,#rlist,#found')){let c=null;for(const e of [...box.children]){const yes=e.matches('.row,.sgrow,table,.grid,.lm,.odds,svg');if(yes||c&&e.matches('p')){if(!c){c=document.createElement('div');c.className='glass'+(e.matches('.card')?' solid':'');e.before(c)}c.append(e)}else c=null}}}
 document.addEventListener('touchstart',()=>{},{passive:true});
 function edge(){const e=document.elementsFromPoint(innerWidth/2,14).find(x=>x.closest('#app')),c=e?.closest('.trouble')?'#a92b1d':e?.closest('.hero,.sample,.holetop,.layout,.look .top')?'#0b5a3c':'#ffffff';if(edge.c===c||$('#ask').innerHTML)return;edge.c=c;$('#edge').style.backgroundColor=c;$('meta[name=theme-color]')?.setAttribute('content',c)}
 addEventListener('scroll',edge,{passive:true});
-function draw(top){draws++;$('#app').classList.toggle('look',LOOK.includes(S.view||S.tab));const sx=$('.scroll')?.scrollLeft;const v=S.view||S.tab;$('#app').innerHTML=(v==='home'||v==='play'||v==='rounds'||v==='clubs'||v==='stats'?(DEMO?'<div class="sample">'+(S.mine?'Preview with your 18Birdies rounds':'Preview with made up rounds')+'. Nothing is saved.</div>':''):'')+'<div id="syncbar">'+(v==='hole'||v==='shot'||v==='sync'?'':syncBar())+'</div>'+(S.trouble?'<div class="sample trouble" role="alert">Your last change is not saved on this phone yet. Keep the app open until this message goes away.</div>':'')+V[v]();
+function draw(top){draws++;$('#app').classList.toggle('look',LOOK.includes(S.view||S.tab));if(S.view!=='loc'&&S.loc){Geo.stop();S.loc=null}const sx=$('.scroll')?.scrollLeft;const v=S.view||S.tab;$('#app').innerHTML=(v==='home'||v==='play'||v==='rounds'||v==='clubs'||v==='stats'?(DEMO?'<div class="sample">'+(S.mine?'Preview with your 18Birdies rounds':'Preview with made up rounds')+'. Nothing is saved.</div>':''):'')+'<div id="syncbar">'+(v==='hole'||v==='shot'||v==='sync'?'':syncBar())+'</div>'+(S.trouble?'<div class="sample trouble" role="alert">Your last change is not saved on this phone yet. Keep the app open until this message goes away.</div>':'')+V[v]();
   $('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-v="${t}" ${S.tab===t?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg>${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
   if(top)scrollTo(0,0);else if(sx&&$('.scroll'))$('.scroll').scrollLeft=sx;cards();Bar.sync();edge();Store.save();Sync.look()}
 let yes=null;
@@ -987,6 +987,43 @@ n.addEventListener('pointerup',e=>{if(e.pointerId===Bar.g?.id)Bar.end(e)});n.add
 n.addEventListener('contextmenu',e=>e.preventDefault());
 /* The finger already opened the tab, so the click that follows it is dropped. Keyboard and VoiceOver clicks still work. */
 document.addEventListener('click',e=>{if(e.target.closest('nav')&&performance.now()-Bar.done<600){e.stopPropagation();e.preventDefault()}},true)}
+/* ---------- Location ----------
+   Asked for only when a button is tapped, and stopped a few seconds later. Spots stay in memory for this screen and are never saved or sent. */
+const Geo={watch:null,
+  yards(a,b){const r=Math.PI/180,p=(a.lat+b.lat)/2*r,x=(b.lng-a.lng)*(111412.84*Math.cos(p)-93.5*Math.cos(3*p)),y=(b.lat-a.lat)*(111132.92-559.82*Math.cos(2*p)+1.175*Math.cos(4*p));return Math.hypot(x,y)/.9144},
+  /* Good readings count most, by one over the error squared. Readings much worse than the best one are left out. */
+  blend(L){const best=Math.min(...L.map(x=>x.acc)),k=L.filter(x=>x.acc<=best*1.5+1),w=k.map(x=>1/x.acc**2),W=sum(w);return{lat:sum(k.map((x,i)=>x.lat*w[i]))/W,lng:sum(k.map((x,i)=>x.lng*w[i]))/W,acc:best,n:k.length}},
+  stop(){if(Geo.watch!==null){navigator.geolocation.clearWatch(Geo.watch);Geo.watch=null}clearTimeout(Geo.t);Geo.end=null},
+  spot(tell){Geo.stop();return new Promise((ok,no)=>{if(!navigator.geolocation)return no({code:9});const L=[],t0=Date.now();let first=0;
+    const end=e=>{if(Geo.end!==end)return;Geo.stop();if(L.length)ok({...Geo.blend(L),first,secs:(Date.now()-t0)/1e3});else no(e||{code:3})};Geo.end=end;
+    Geo.t=setTimeout(end,20000);
+    Geo.watch=navigator.geolocation.watchPosition(p=>{if(Geo.end!==end)return;const c=p.coords;if(![c.latitude,c.longitude,c.accuracy].every(Number.isFinite))return;
+      if(!L.length){first=(Date.now()-t0)/1e3;clearTimeout(Geo.t);Geo.t=setTimeout(end,8000)}
+      L.push({lat:c.latitude,lng:c.longitude,acc:Math.max(1,c.accuracy)});tell?.(Geo.blend(L));if(L.length>=5&&Date.now()-t0>4000&&Math.min(...L.map(x=>x.acc))<=5)end()},
+      e=>{if(e.code===1){L.length=0;end(e)}else if(e.code===2&&!L.length)end(e)},{enableHighAccuracy:true,maximumAge:0,timeout:20000})})}};
+/* Middle of a green, from the 2024 USDA aerial photo, checked against OpenStreetMap and the scorecard. */
+const GREENS=[{name:'Glen Eagle hole 1',lat:41.09037,lng:-112.092374}];
+const give=m=>Math.max(1,Math.round(m/.9144));
+const LOC={err:c=>c===1?['Location is turned off for this app','On your iPhone open Settings, Privacy and Security, Location Services, then Safari Websites. Pick While Using the App and turn on Precise Location. Then open Hess Golf again.']:c===9?['No location here','This phone or browser does not share location with web apps.']:['No signal found','Stand outside with a clear view of the sky and try again.']};
+V.loc=()=>{const q=S.loc||(S.loc={walks:[]}),b=q.busy,a=q.at,big=(v,l,s)=>`<div class="glass" style="padding:16px;margin-top:16px" aria-live="polite"><span class="n" style="font-size:40px;line-height:48px;display:block">${v}</span><b>${l}</b><p class="soft" style="padding:0">${s}</p></div>`;
+  const far=a&&a.acc>100,near=a&&!far&&GREENS.map(g=>({...g,y:Geo.yards(a,g)})).filter(g=>g.y<700)[0];
+  return`<div class="top"><button class="back" style="color:#fff" data-a="tab" data-v="rounds">All rounds</button><h1>Location test</h1><p class="soft" style="margin-top:8px">Nothing here is saved or sent. It is gone when you leave this page.</p></div><div class="pad">
+  <p><b>${q.start?'Now walk to the other end':'Stand at the start'}</b></p><p class="soft" style="margin-top:8px">${q.start?'Walk in a straight line, stop, then tap the button.':'A football field works well. It is 100 yards from goal line to goal line, or 120 with both end zones.'}</p>
+  <button class="main" style="margin-top:16px" data-a="${q.start?'locEnd':'locStart'}" ${b?'disabled':''}>${b?'Hold still, checking':q.start?'I am at the end':'I am at the start'}</button>
+  <div id="locnow">${locNow()}</div>
+  ${q.err?`<div class="glass" style="padding:16px" role="alert"><b>${q.err[0]}</b><p class="soft" style="padding:0;margin-top:8px">${q.err[1]}</p></div>`:''}
+  ${q.last?big(Math.round(q.last.y)+' yards','You walked',`Give or take ${q.last.e} yards`):''}
+  ${a?big(far?'Too rough':'± '+give(a.acc)+' yards','How sure your phone is',far?'Precise Location looks off. Turn it on in Settings, Privacy and Security, Location Services, Safari Websites.':`${plural(a.n,'good reading')} in ${a.secs.toFixed(0)} seconds. First one took ${a.first.toFixed(1)}.`):''}
+  ${near?big(Math.round(near.y)+' yards',near.name,'To the middle of the green'):''}
+  ${q.walks.length>1?`<h2>Your walks</h2>${q.walks.map((w,i)=>`<div class="row"><div class="g"><b>Walk ${i+1}</b><span class="soft">Give or take ${w.e} yards</span></div><span class="n v">${Math.round(w.y)}</span></div>`).join('')}`:''}
+  ${q.start&&!b?'<button class="alt" style="margin-top:16px" data-a="locReset">Start over</button>':''}</div>`};
+const locNow=()=>{const q=S.loc;return q?.busy?`<p class="soft" style="margin-top:16px;text-align:center" aria-live="polite">${q.live?`Within ${give(q.live.acc)} yards so far`:'Looking for signal'}</p>`:''};
+async function locTake(){const q=S.loc;if(q.busy)return null;q.busy=true;q.err=null;q.live=null;draw();try{return await Geo.spot(x=>{q.live=x;if(S.loc===q&&$('#locnow'))$('#locnow').innerHTML=locNow()})}catch(e){q.err=LOC.err(e?.code);return null}finally{q.busy=false}}
+Object.assign(A,{loc:()=>{S.loc={walks:[]};S.tab='rounds';S.view='loc';draw(1)},
+ locStart:async()=>{const q=S.loc,p=await locTake();if(S.loc!==q)return;if(p){q.at=p;q.last=null;if(p.acc<=100)q.start=p}draw()},
+ locEnd:async()=>{const q=S.loc,p=await locTake();if(S.loc!==q)return;if(p){q.at=p;if(p.acc<=100){q.last={y:Geo.yards(q.start,p),e:give(Math.hypot(q.start.acc,p.acc))};q.walks.push(q.last);q.start=null}}draw()},
+ locReset:()=>{S.loc.start=null;S.loc.err=null;draw()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)Geo.end?.({code:3})});
 if(DEMO)draw(1);else Store.load().then(()=>{Sync.start().then(()=>draw())}).catch(()=>{Store.db=null;S.trouble=true}).finally(()=>draw(1));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
