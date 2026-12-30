@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-H75RHXGsHPBO2GZXcGaK9qbpUqQ+PkpEHIOV3R6gFiE='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Hess Golf</title>
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0c5a3c">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b5a3c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hess Golf">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <style>
-:root{--green:#0b5a3c;--deep:#073f2a;--tint:#e3efe8;--paper:#fff;--wash:#f1f4f2;--ink:#10201a;--soft:#50625a;--line:#ccd6d0;--red:#a92b1d;
+:root{--home:max(0px,calc(env(safe-area-inset-bottom) - 14px));--green:#0b5a3c;--deep:#073f2a;--tint:#e3efe8;--paper:#fff;--wash:#f1f4f2;--ink:#10201a;--soft:#50625a;--line:#ccd6d0;--red:#a92b1d;
  --num:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",sans-serif;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--paper);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--paper);padding-bottom:calc(96px + var(--home))}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:left;touch-action:manipulation}
 :focus-visible{outline:3px solid #1c7ad1;outline-offset:2px}
@@ -42,7 +42,7 @@ h2{font-size:20px;font-weight:700;margin:32px 0 8px}
 .alt{display:block;width:100%;min-height:56px;text-align:center;font-weight:600;color:var(--green);padding:16px}
 .red{color:var(--red)}
 .back{min-height:48px;min-width:44px;font-weight:600;color:var(--green)}
-nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);padding-bottom:var(--home);z-index:5}
 nav div{max-width:430px;margin:auto;display:flex}
 nav button{flex:1;min-height:64px;text-align:center;font-size:14px;font-weight:600;color:var(--soft);border-top:4px solid transparent}
 nav button[aria-current]{color:var(--green);border-color:var(--green)}
@@ -86,9 +86,9 @@ nav svg{display:block;margin:0 auto 4px;width:24px;height:24px;fill:none;stroke:
 .grid .n{font-size:28px;line-height:1.1;display:block}
 .bar{display:block;width:100%;height:14px;margin-top:8px}
 .ask{position:fixed;inset:0;background:rgba(7,30,20,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
-.ask div{background:#fff;width:100%;max-width:430px;padding:24px 16px calc(16px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0}
+.ask div{background:#fff;width:100%;max-width:430px;padding:24px 16px calc(16px + var(--home));border-radius:18px 18px 0 0}
 .ask p{margin:8px 0 16px}
-.foot{position:sticky;bottom:calc(63px + env(safe-area-inset-bottom));background:#fff;padding:16px 16px;border-top:1px solid var(--line);margin-top:24px}
+.foot{position:sticky;bottom:calc(63px + var(--home));background:#fff;padding:16px 16px;border-top:1px solid var(--line);margin-top:24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .data{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:4px}
 .data th{font-size:14px;font-weight:600;color:var(--soft);text-align:right;padding:8px 0 8px 8px;vertical-align:bottom;line-height:1.2}
@@ -109,9 +109,10 @@ select{font:inherit;width:100%;min-height:48px;border:1.5px solid #8b9c94;border
 .nudge{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.nudge button{min-height:48px;border:1.5px solid #8b9c94;border-radius:10px;text-align:center;font-weight:600}
 nav button{font-size:14px}
 
-.row{padding:8px 0}.foot{bottom:calc(64px + env(safe-area-inset-bottom));background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-nav{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}nav button{font-size:14px}
-.hero,.holetop{background:radial-gradient(120% 90% at 100% 0,#1a7450 0,var(--green) 70%);color:#fff}
+.row{padding:8px 0}.foot{bottom:calc(64px + var(--home));background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#edge{display:none}@media(display-mode:standalone){#edge{display:block;position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top));background-color:#0b5a3c;z-index:30}.top{padding-top:calc(28px + env(safe-area-inset-top))}.sample{padding-top:calc(20px + env(safe-area-inset-top))}.hero.in{padding-top:calc(16px + env(safe-area-inset-top))}}
+nav{background:rgba(236,241,238,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}nav button{font-size:14px}
+.hero,.holetop{background:radial-gradient(90% 60% at 100% 62%,#1a7450 0,var(--green) 100%);color:#fff}
 .hero.in{padding-top:calc(8px + env(safe-area-inset-top))}.hero .back{color:#fff}
 .tiles.now{grid-template-columns:1fr 1fr}.tiles.now div{padding:8px}.tiles.now span{display:block}.tiles.now b{display:block;font-size:20px;line-height:24px;white-space:nowrap}.tiles .made{background:#fff;border-color:#fff;color:var(--green)}
 .holehead{background:none}.holetop{padding-bottom:16px}
@@ -133,7 +134,7 @@ h2{margin:32px 0 8px}.lab{margin:24px 0 8px}
 </style>
 </head>
 <body>
-<div id="app"></div><nav aria-label="Main"><div id="nav"></div></nav><div id="ask"></div>
+<div id="edge" aria-hidden="true"></div><div id="app"></div><nav aria-label="Main"><div id="nav"></div></nav><div id="ask"></div>
 <div class="sr" role="status" id="say"></div>
 <script>
 'use strict';
