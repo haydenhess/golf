@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-NpncoINtl9s1F9okWBCGdDjwCJ/uiyD580o/3yA5xwQ='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-dMmFDlnlPwSbEI1P0lUSeu9jZaiiceQuX8EIwusXtQc='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Hess Golf</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b5a3c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hess Golf">
@@ -188,17 +188,29 @@ h2+.glass{margin-top:8px}
 #app.look{overflow-x:clip}
 /* iPhone ignores the height of its own dropdowns, so these are drawn here with their own arrow. */
 .look select{-webkit-appearance:none;appearance:none;height:48px;padding:0 32px 0 16px!important;background:linear-gradient(45deg,transparent 50%,var(--green) 50%) right 20px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--green) 50%) right 14px center/6px 6px no-repeat,linear-gradient(170deg,rgba(255,255,255,.98),rgba(255,255,255,.8))}
-/* ---------- Hole map ---------- */
-#app.mapv{background:radial-gradient(90% 60% at 100% 55%,#1b7450 0,var(--green) 100%) var(--green)}
-.mapv .holetop{background:none;padding-bottom:0}.mapv .holehead{padding-bottom:0}.mapv .tiles{margin-top:8px}
-.mapv .foot{margin-top:0;border-top:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:0}
-.mapv .foot .main{background:#fff;color:var(--green);border-radius:16px;box-shadow:0 8px 24px rgba(4,30,20,.35)}.mapv .foot .main:disabled{background:#d9e6df;color:#38574a}
-.mapv .foot .alt{color:#fff;min-height:48px;padding:8px 16px}
-.hmap{display:block;width:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:inherit}
-.hmap .grab{cursor:grab}.mapnote{height:24px;color:#d5e8de;font-size:14px;text-align:center;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tiles.fmb{grid-template-columns:1fr 1.4fr 1fr}.tiles.fmb div{padding:8px}.tiles.fmb b{display:block;font-size:20px;line-height:24px}.tiles.fmb .mid{background:#fff;color:var(--green)}.tiles.fmb .mid b{font-size:28px}
-.shotmap{border-radius:20px;overflow:hidden;background:radial-gradient(90% 60% at 100% 55%,#1b7450 0,var(--green) 100%);margin-top:8px;padding:16px 0}
-.mapv .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mapv .two .main{padding:8px}
+/* ---------- Full screen hole map ---------- */
+#app.mapv{background:#14241a;min-height:100dvh;padding:0}
+.mapfull{position:fixed;inset:0;max-width:430px;margin:0 auto;overflow:hidden;background:#14241a;color:#fff;z-index:2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hpic{position:absolute;left:0;top:0;display:block}
+.hmap{position:absolute;left:0;top:0;display:block;touch-action:none;font-family:inherit}.hmap .grab{cursor:grab}
+.mfade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,28,19,.45),rgba(14,28,19,0) 96px),linear-gradient(0deg,rgba(14,28,19,.72),rgba(14,28,19,.4) 120px,rgba(14,28,19,0) 232px)}
+.mtop{position:absolute;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center}
+.mback{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center}.mback,.mcard,.mends,.mhole,.mreset{background:rgba(24,40,31,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 1px rgba(255,255,255,.22),0 4px 16px rgba(4,16,10,.35);color:#fff}
+.mcard{flex:1;min-width:0;height:64px;display:flex;align-items:stretch;border-radius:20px;overflow:hidden;font-size:14px;line-height:20px;color:#d5e0d9}.mcard>div{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 4px;white-space:nowrap}.mcard b{display:block;font-size:20px;line-height:24px;color:#fff}.mcard .mnow{flex:none;flex-direction:row;gap:12px;padding:0 12px;background:#0e1f16}.mnow span{display:block}.mnow span b{display:inline}.mnow .mnum{font-size:28px;line-height:32px}
+.mends{position:absolute;right:16px;top:calc(88px + env(safe-area-inset-top));display:flex;gap:16px;height:32px;align-items:center;padding:0 16px;border-radius:16px;font-size:14px;color:#d5e0d9}.mends b{color:#fff}@media(max-width:359px){.mhcp{display:none!important}}
+.mreset{position:absolute;left:16px;top:calc(88px + env(safe-area-inset-top));min-height:48px;padding:8px 16px;border-radius:24px;font-size:14px;font-weight:600}.mreset[hidden]{display:none}
+.mlow{position:absolute;left:16px;right:16px;bottom:max(8px,calc(env(safe-area-inset-bottom) - 8px))}
+.mapnote:empty{display:none}.mapnote{height:24px;margin-bottom:4px;font-size:14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.mhole{display:grid;overflow:hidden;width:240px;margin-left:auto;margin-right:auto;grid-template-columns:64px 1fr 64px;align-items:center;border-radius:20px;margin-bottom:8px;text-align:center}.mhole button{height:56px;display:grid;place-items:center}.mhole button:disabled{opacity:.3}.mhole h1{font-size:20px;line-height:56px;font-weight:700;background:#0e1f16}
+.mlow .main{background:#fff;color:var(--green);border-radius:16px;box-shadow:0 8px 24px rgba(4,30,20,.35)}.mlow .main:disabled{background:#d9e6df;color:#38574a}
+.mlow .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mlow .two .main{padding:8px}.mtype{display:block;width:100%;min-height:44px;text-align:center;font-weight:600;font-size:14px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.shotmap{position:relative;border-radius:20px;overflow:hidden;background:#14241a;margin-top:8px}.shotmap .hmap{touch-action:auto}.mapv .trouble{position:fixed;left:0;right:0;top:0;z-index:4}
+/* The bar steps aside while a round is being played. */
+body.playing nav{display:none}body.playing{--bar:max(16px,calc(env(safe-area-inset-bottom) + 0px))}.leave{display:inline-flex;align-items:center;gap:4px;min-height:48px;padding:0 16px 0 8px;font-weight:600;color:#fff}.holetop .leave+.holehead{padding-top:0}
+.tiles.fmb{grid-template-columns:1fr}
+/* On the phone the strip at the very top only names its color to iOS. It paints nothing, so no blur and no band over the map. */
+@media(display-mode:standalone){body:has(.mapfull) #edge{height:12px;-webkit-background-clip:text;background-clip:text}}
+html:has(.mapfull),body:has(.mapfull){overflow:hidden;height:100%;overscroll-behavior:none}#app.mapv{min-height:0}
 #aim{touch-action:none;cursor:grab}
 </style>
 </head>
@@ -572,7 +584,7 @@ V.hole=()=>{const r=round(),i=S.hole,h=r.holes[i];if(playMap(r,i,h))return mapSc
   if(art)body='';
   if(live&&done(h)&&r.holes.length===9&&r.holes.every(done))body+=`<button class="alt" style="margin-top:16px" data-a="addNine">Play ${course(r.course).nine?'9 more':`the ${r.first?'front':'back'} 9 too`}</button>`;
   if(live&&i===8&&r.holes.length===18&&r.holes.slice(0,9).every(done)&&r.holes.slice(9).every(untouched))body+=`<button class="alt" style="margin-top:16px" data-a="finish">Stop after 9 holes</button>`;
-  return`<div class="holetop"><div class="holehead"><button data-a="go" data-v="${i-1}" ${i?'':'disabled'} aria-label="Previous hole">‹</button><div class="mid"><h1 class="n hn">Hole <span>${r.first+i+1}</span></h1><p>Par ${h.par}, ${h.tee||h.yd} yards</p></div><button data-a="go" data-v="${i+1}" ${lastHole?'disabled':''} aria-label="Next hole">›</button></div>
+  return`<div class="holetop">${inPlay()?`<button class="leave" data-a="leave">${backIcon}Play</button>`:''}<div class="holehead"><button data-a="go" data-v="${i-1}" ${i?'':'disabled'} aria-label="Previous hole">‹</button><div class="mid"><h1 class="n hn">Hole <span>${r.first+i+1}</span></h1><p>Par ${h.par}, ${h.tee||h.yd} yards</p></div><button data-a="go" data-v="${i+1}" ${lastHole?'disabled':''} aria-label="Next hole">›</button></div>
   <div class="tiles now"><div class="${sc===null?'':'made'}"><span>This hole</span><b>${sc===null?live?'In play':'No score':holeName(sc,h.par)}</b></div><div><span>Round</span><b>${roundLine(r)}</b></div></div></div>
   ${art||`<div class="pad">${body}</div>`}
   ${art?'<div class="foot" style="margin-top:0"><button class="main" data-a="addShot">Add tee shot</button></div>':!live||lastHole||r.holes.every(done)||done(h)?`<div class="foot">${!live?`<button class="main" data-a="openRound" data-v="${r.id}">Done</button>`:lastHole||r.holes.every(done)?`<button class="main" data-a="finish">Finish round</button>`:`<button class="main" data-a="go" data-v="${i+1}">Next hole</button>`}</div>`:''}`};
@@ -796,11 +808,11 @@ let draws=0;
 const LOOK=['home','play','rounds','clubs','stats','round','club','loc'];
 function cards(){if(!$('#app').classList.contains('look'))return;for(const box of document.querySelectorAll('.pad,#rlist,#found')){let c=null;for(const e of [...box.children]){const yes=e.matches('.row,.sgrow,table,.grid,.lm,.odds,svg');if(yes||c&&e.matches('p')){if(!c){c=document.createElement('div');c.className='glass'+(e.matches('.card')?' solid':'');e.before(c)}c.append(e)}else c=null}}}
 document.addEventListener('touchstart',()=>{},{passive:true});
-function edge(){const e=document.elementsFromPoint(innerWidth/2,14).find(x=>x.closest('#app')),c=e?.closest('.trouble')?'#a92b1d':e?.closest('.hero,.sample,.holetop,.layout,.look .top')?'#0b5a3c':'#ffffff';if(edge.c===c||$('#ask').innerHTML)return;edge.c=c;$('#edge').style.backgroundColor=c;$('meta[name=theme-color]')?.setAttribute('content',c)}
+function edge(){const e=document.elementsFromPoint(innerWidth/2,14).find(x=>x.closest('#app'));let c=e?.closest('.trouble')?'#a92b1d':e?.closest('.hero,.sample,.holetop,.layout,.look .top')?'#0b5a3c':'#ffffff';if($('#ask').innerHTML)return;if(e?.closest('.mapfull'))c=mapTop();if(edge.c===c)return;edge.c=c;$('#edge').style.backgroundColor=c;$('meta[name=theme-color]')?.setAttribute('content',c)}
 addEventListener('scroll',edge,{passive:true});
-function draw(top){draws++;$('#app').classList.toggle('look',LOOK.includes(S.view||S.tab));$('#app').classList.toggle('mapv',S.view==='hole'&&!!playMap(round(),S.hole,round().holes[S.hole]));if(S.view!=='loc'&&S.loc){Geo.stop();S.loc=null}const sx=$('.scroll')?.scrollLeft;const v=S.view||S.tab;$('#app').innerHTML=(v==='home'||v==='play'||v==='rounds'||v==='clubs'||v==='stats'?(DEMO?'<div class="sample">'+(S.mine?'Preview with your 18Birdies rounds':'Preview with made up rounds')+'. Nothing is saved.</div>':''):'')+'<div id="syncbar">'+(v==='hole'||v==='shot'||v==='sync'?'':syncBar())+'</div>'+(S.trouble?'<div class="sample trouble" role="alert">Your last change is not saved on this phone yet. Keep the app open until this message goes away.</div>':'')+V[v]();
+function draw(top){draws++;$('#app').classList.toggle('look',LOOK.includes(S.view||S.tab));$('#app').classList.toggle('mapv',S.view==='hole'&&!!playMap(round(),S.hole,round().holes[S.hole]));document.body.classList.toggle('playing',inPlay());if(S.view!=='loc'&&S.loc){Geo.stop();S.loc=null}const sx=$('.scroll')?.scrollLeft;const v=S.view||S.tab;$('#app').innerHTML=(v==='home'||v==='play'||v==='rounds'||v==='clubs'||v==='stats'?(DEMO?'<div class="sample">'+(S.mine?'Preview with your 18Birdies rounds':'Preview with made up rounds')+'. Nothing is saved.</div>':''):'')+'<div id="syncbar">'+(v==='hole'||v==='shot'||v==='sync'?'':syncBar())+'</div>'+(S.trouble?'<div class="sample trouble" role="alert">Your last change is not saved on this phone yet. Keep the app open until this message goes away.</div>':'')+V[v]();
   $('#nav').innerHTML=TABS.map(t=>`<button data-a="tab" data-v="${t}" ${S.tab===t?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg>${t[0].toUpperCase()+t.slice(1)}</button>`).join('');
-  if(top)scrollTo(0,0);else if(sx&&$('.scroll'))$('.scroll').scrollLeft=sx;cards();aimHold();Bar.sync();edge();Store.save();Sync.look()}
+  if(top)scrollTo(0,0);else if(sx&&$('.scroll'))$('.scroll').scrollLeft=sx;mapMount();cards();aimHold();Bar.sync();edge();Store.save();Sync.look()}
 let yes=null;
 function ask(title,text,label,fn){yes=fn;$('#ask').innerHTML=`<div class="ask" role="dialog" aria-modal="true" aria-label="${title}"><div><h1 style="font-size:20px">${title}</h1><p>${text}</p><button class="main" data-a="yes">${label}</button><button class="alt" data-a="no">Keep it</button></div></div>`;$('#ask .alt').focus()}
 // The next yardage to the pin tells us how far the last shot went.
@@ -818,9 +830,9 @@ const A={
  tee:v=>{S.tee=v;draw()},
  part:v=>{S.part=v;draw()},
  start:()=>{const n=new Date(),p=x=>String(x).padStart(2,'0');S.live=newRound(S.course,S.tee,`${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}`,S.part);S.rid=S.live.id;S.hole=0;S.view='hole';draw(1)},
- resume:()=>{S.rid=S.live.id;const i=S.live.holes.findIndex(h=>!done(h));S.hole=i<0?S.live.holes.length-1:i;S.view='hole';draw(1)},
+ resume:()=>{const L=S.live.holes,here=S.rid===S.live.id&&L[S.hole]&&!done(L[S.hole]);S.rid=S.live.id;const i=L.findIndex(h=>!done(h));if(!here)S.hole=i<0?L.length-1:i;S.view='hole';draw(1)},
  discard:()=>ask('Discard this round?','Every shot in it will be removed.','Discard round',()=>{S.live=null;S.view=null;draw(1)}),
- go:v=>{S.hole=+v;S.ring=S.sim=null;S.locErr='';draw(1)},
+ go:v=>{S.hole=+v;S.ring=S.sim=S.mv=null;S.locErr='';draw(1)},
  addShot:()=>{const h=round().holes[S.hole],i=h.shots.length;S.edit=i;S.more=false;const d=S.draft={club:i===0&&h.par>3?'D':null,dist:null,left:null,fin:null,miss:null,x:null,y:null,pin:from(h,i),contact:'solid',slope:i?'flat':null,type:null,pen:0};defaults(d,h,i);S.view='shot';draw(1)},
  editShot:v=>{const h=round().holes[S.hole];S.edit=+v;S.more=false;S.draft={...h.shots[+v],pin:from(h,+v),aimSet:true,swingSet:true};S.draft.autoPen=S.draft.fin==='penalty'&&S.draft.pen===1;S.view='shot';draw(1)},
  past:()=>{S.past=S.past||{course:S.course,tee:S.tee,part:'all',date:today(),v:{}};S.tab='rounds';S.view='past';draw(1);pastState()},
@@ -853,7 +865,7 @@ const A={
    if(holed(d))d.left=null;else if(later)d.left=was.left;else if(d.fin==='penalty')d.left=null;else if(d.left===null||d.fin==='tee'||d.typed)d.left=autoLeft(d,pin);
    if(d.typed||d.pen)delete d.gps;else if(d.gps)d.dist=d.gps;
    if(d.aim!=='chip')d.type=null;for(const k of ['auto','pin','aimSet','swingSet','autoPen'])delete d[k];
-   const cut=()=>{h.shots[S.edit]=d;if(d.left!==null)setLeft(h,S.edit,d.left);if(['green','hole'].includes(d.fin))h.shots.length=S.edit+1;else{const f=h.shots.filter(s=>s.fast);if(f.length)byGreen(last(mainShots(h)))?setChips(h,f.length,last(f).type,last(f).fin==='hole'):h.shots=mainShots(h)}const m=mapOf(round(),S.hole);if(h.at&&m){if(['green','hole'].includes(last(h.shots).fin))h.at.length=Math.min(h.at.length,mainShots(h).length+1);Hole.measure(m,h)}S.ring=null;if(last(h.shots).fin!=='green'){h.putts=null;h.ft=null}else if(moved)h.ft=ftGuess(h);S.view='hole';draw(1);say('Shot saved')};
+   const cut=()=>{h.shots[S.edit]=d;if(d.left!==null)setLeft(h,S.edit,d.left);if(['green','hole'].includes(d.fin))h.shots.length=S.edit+1;else{const f=h.shots.filter(s=>s.fast);if(f.length)byGreen(last(mainShots(h)))?setChips(h,f.length,last(f).type,last(f).fin==='hole'):h.shots=mainShots(h)}const m=mapOf(round(),S.hole);if(h.at&&m){if(['green','hole'].includes(last(h.shots).fin))h.at.length=Math.min(h.at.length,mainShots(h).length+1);Hole.measure(m,h)}S.ring=S.mv=null;if(last(h.shots).fin!=='green'){h.putts=null;h.ft=null}else if(moved)h.ft=ftGuess(h);S.view='hole';draw(1);say('Shot saved')};
    if(was&&['green','hole'].includes(d.fin)&&h.shots.slice(i+1).length)ask('Remove the later shots?','This shot now ends the way to the green, so the shots after it no longer fit.','Save and remove them',cut);else cut()},
  delShot:()=>{const h=round().holes[S.hole],m=mapOf(round(),S.hole);h.shots.splice(S.edit,1);if(h.at){h.at.splice(S.edit+1,1);if(m)Hole.measure(m,h)}if(!byGreen(last(mainShots(h))))h.shots=mainShots(h);if(!h.shots.length||last(h.shots).fin!=='green'){h.putts=null;h.ft=null}S.view='hole';draw(1)},
  chips:v=>{const h=round().holes[S.hole],f=h.shots.filter(s=>s.fast);setChips(h,f.length===+v?0:+v,last(f)?.type);draw()},
@@ -1052,7 +1064,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)Geo.end?.({
 /* ---------- Hole maps ----------
    Spots are kept as yards from the tee, out toward the green and to the right of that line. Latitude and longitude are used for a moment and dropped.
    h.at[i] is where shot i was hit from. The last one is where the ball is now. */
-const MAPS={glen:{1:{"box":[-64,98,-52,446],"mid":[41.09037,-112.092374],"axis":[-0.994571,0.104059],"yd":386,"green":[[-0.2,398.5],[6.0,398.9],[10.0,396.6],[12.6,392.8],[13.1,387.2],[12.1,382.6],[9.2,379.8],[5.3,376.3],[2.5,373.0],[-1.1,371.3],[-4.8,371.5],[-8.7,374.3],[-11.2,378.4],[-11.8,384.6],[-11.8,390.2],[-10.1,394.7],[-6.9,397.2],[-3.1,397.1]],"edge":[[-34,-34],[-46,60],[-52,150],[-57,240],[-58,330],[-50,404],[-22,436],[22,440],[60,424],[76,360],[80,280],[88,200],[92,140],[80,80],[56,20],[30,-32],[-4,-46]],"img":"holes/glen-1.webp"},2:{"box":[-51,64,-51,214],"mid":[41.090393,-112.094739],"axis":[-0.999976,-0.006872],"yd":160,"green":[[13.3,165.5],[17.1,159.1],[15.8,153.9],[10.6,151.4],[5.5,151.9],[-1.0,149.4],[-8.7,150.2],[-13.8,154.1],[-15.6,161.9],[-12.9,168.3],[-7.3,170.8],[0.5,169.5],[6.9,169.4]],"edge":[[-34,-25],[-36,25],[-37,87],[-41,145],[-29,192],[-2,204],[34,197],[54,169],[53,116],[44,56],[33,1],[15,-36],[-13,-41]],"img":"holes/glen-2.webp"},3:{"box":[-48,92,-42,544],"mid":[41.090329,-112.101307],"axis":[-0.998188,0.060169],"yd":500,"green":[[0.9,516.9],[4.6,514.7],[8.3,507.7],[11.4,498.2],[12.2,490.1],[9.6,485.1],[4.7,482.1],[-0.2,482.9],[-3.6,485.9],[-5.8,490.7],[-9.8,494.5],[-11.5,499.2],[-12.7,508.0],[-10.9,513.0],[-6.2,516.2]],"edge":[[-12,-28],[-14,40],[-20,140],[-26,250],[-32,360],[-38,450],[-34,516],[-10,534],[24,534],[48,504],[58,430],[70,340],[80,260],[82,196],[62,120],[44,40],[26,-20],[6,-32]],"img":"holes/glen-3.webp"}}};
+const MAPS={glen:{1:{"box":[-273,307,-390,566],"mid":[41.09037,-112.092374],"axis":[-0.994571,0.104059],"yd":386,"green":[[-0.2,398.5],[6.0,398.9],[10.0,396.6],[12.6,392.8],[13.1,387.2],[12.1,382.6],[9.2,379.8],[5.3,376.3],[2.5,373.0],[-1.1,371.3],[-4.8,371.5],[-8.7,374.3],[-11.2,378.4],[-11.8,384.6],[-11.8,390.2],[-10.1,394.7],[-6.9,397.2],[-3.1,397.1]],"edge":[[-34,-34],[-46,60],[-52,150],[-57,240],[-58,330],[-50,404],[-22,436],[22,440],[60,424],[76,360],[80,280],[88,200],[92,140],[80,80],[56,20],[30,-32],[-4,-46]],"px":[2320,3824],"img":"holes/full-1.webp"},2:{"box":[-134,146,-190,256],"mid":[41.090393,-112.094739],"axis":[-0.999976,-0.006872],"yd":160,"green":[[13.3,165.5],[17.1,159.1],[15.8,153.9],[10.6,151.4],[5.5,151.9],[-1.0,149.4],[-8.7,150.2],[-13.8,154.1],[-15.6,161.9],[-12.9,168.3],[-7.3,170.8],[0.5,169.5],[6.9,169.4]],"edge":[[-34,-25],[-36,25],[-37,87],[-41,145],[-29,192],[-2,204],[34,197],[54,169],[53,116],[44,56],[33,1],[15,-36],[-13,-41]],"px":[1400,2230],"img":"holes/full-2.webp"},3:{"box":[-350,368,-500,715],"mid":[41.090329,-112.101307],"axis":[-0.998188,0.060169],"yd":500,"green":[[0.9,516.9],[4.6,514.7],[8.3,507.7],[11.4,498.2],[12.2,490.1],[9.6,485.1],[4.7,482.1],[-0.2,482.9],[-3.6,485.9],[-5.8,490.7],[-9.8,494.5],[-11.5,499.2],[-12.7,508.0],[-10.9,513.0],[-6.2,516.2]],"edge":[[-12,-28],[-14,40],[-20,140],[-26,250],[-32,360],[-38,450],[-34,516],[-10,534],[24,534],[48,504],[58,430],[70,340],[80,260],[82,196],[62,120],[44,40],[26,-20],[6,-32]],"px":[2154,3645],"img":"holes/full-3.webp"}}};
 const mapOf=(r,i)=>MAPS[r.course]?.[r.first+i+1]||null;
 const Hole={
   from(m,p){const q=Math.PI/180,l=m.mid[0]*q,kx=(111412.84*Math.cos(l)-93.5*Math.cos(3*l))/.9144,ky=(111132.92-559.82*Math.cos(2*l)+1.175*Math.cos(4*l))/.9144,e=(p.lng-m.mid[1])*kx,n=(p.lat-m.mid[0])*ky,[a,b]=m.axis;return[e*b-n*a,m.yd+e*a+n*b].map(v=>Math.round(v*10)/10)},
@@ -1072,15 +1084,26 @@ const Hole={
   put(h,i,p){h.at=h.at||[];while(h.at.length<i)h.at.push(null);h.at[i]=p}};
 const cleanAt=a=>{if(!Array.isArray(a)||a.length>42)return null;const L=a.map(p=>Array.isArray(p)&&p.length===2&&num(p[0],-1500,1500)!==null&&num(p[1],-1500,1500)!==null?[p[0],p[1]]:null);while(L.length&&!last(L))L.pop();return L.length?L:null};
 let MV=null;
-/* One drawing for playing and for looking back. Everything is worked out in pixels, so words keep their size at any zoom. */
-function holeMap(m,h,o){const [x0,x1,y0,y1]=m.box,W=Math.min(430,innerWidth)-(o.inset||0),H=o.height,ball=o.play&&(Hole.ball(h)||(Hole.n(h)?null:[0,0])),near=ball&&Hole.pin(m,ball)<230&&ball[1]>60;
-  const lo=near?Math.max(y0+6,Math.min(ball[1]-34,m.yd-90)):y0+4,hi=y1-2,k=Math.min((H-8)/(hi-lo),2.1),ex=m.edge.map(e=>e[0]),cx=W/2-(near?0:(Math.min(...ex)+Math.max(...ex))/2)*k,X=x=>cx+x*k,Y=y=>H/2+((lo+hi)/2-y)*k;MV={m,h,k,cx,lo,hi,H,W,X,Y,play:o.play,ball,back:(px,py)=>[(px-cx)/k,(lo+hi)/2-(py-H/2)/k]};
-  const curve=L=>{let s='M'+X(L[0][0]).toFixed(1)+' '+Y(L[0][1]).toFixed(1);L.forEach((b,i)=>{const q=j=>L[(j+L.length)%L.length],[p0,p1,p2,p3]=[q(i-1),b,q(i+1),q(i+2)],c=[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6];s+=`C${X(c[0]).toFixed(1)} ${Y(c[1]).toFixed(1)} ${X(c[2]).toFixed(1)} ${Y(c[3]).toFixed(1)} ${X(p2[0]).toFixed(1)} ${Y(p2[1]).toFixed(1)}`});return s+'Z'};
-  const E=curve(m.edge),G=curve(m.green);
-  return`<svg class="hmap" id="hmap" viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${o.label}"><defs><clipPath id="hc"><path d="${E}"/></clipPath><filter id="hb" x="-.3" y="-.3" width="1.6" height="1.6"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="${E}" transform="translate(0 9)" fill="#021a10" opacity=".5" filter="url(#hb)"/><g clip-path="url(#hc)"><image href="${m.img}" x="${X(x0)}" y="${Y(y1)}" width="${(x1-x0)*k}" height="${(y1-y0)*k}" preserveAspectRatio="none"/></g><path d="${E}" fill="none" stroke="#fff" stroke-width="1.5" opacity=".35"/><path d="${G}" fill="#b9ff8a" fill-opacity=".16" stroke="#06281a" stroke-width="5" stroke-opacity=".35"/><path d="${G}" fill="none" stroke="#c9ff9a" stroke-width="2.5"/><g id="hov">${mapOver()}</g></svg>`}
+/* The photo is one picture that only moves and scales, so sliding and zooming stay smooth. Lines and numbers are drawn over it at their own size. */
+const PICS={};
+function mapPic(m){let p=PICS[m.img];if(!p){p=PICS[m.img]=new Image();p.alt='';p.draggable=false;p.decoding='sync';p.src=m.img}return p}
+/* Never shows past the edge of the photo. */
+function mapFit(k,ox,oy){const {m,W,H}=MV,[x0,x1,y0,y1]=m.box,lo=Math.max(W/(x1-x0),H/(y1-y0));k=Math.max(lo,Math.min(6,k));ox=Math.min(-x0*k,Math.max(W-x1*k,ox));oy=Math.max(H+y0*k,Math.min(y1*k,oy));Object.assign(MV,{k,ox,oy})}
+function mapSet(m,h,o){const ball=o.play&&(Hole.waiting(h)||Hole.ball(h)||(Hole.n(h)?null:[0,0])),pts=o.play?[ball||[0,0]]:(h.at||[]).filter(Boolean),lo=Math.min(...pts.map(p=>p[1]),m.yd-40),ex=m.edge.map(e=>e[0]),wide=o.play&&ball&&ball[1]>60;
+  MV={m,h,W:o.W,H:o.H,play:o.play,ball:o.play&&(Hole.ball(h)||(Hole.n(h)?null:[0,0])),X:x=>MV.ox+x*MV.k,Y:y=>MV.oy-y*MV.k,back:(px,py)=>[(px-MV.ox)/MV.k,(MV.oy-py)/MV.k]};
+  const k=Math.min((o.H-o.top-o.low)/(m.yd+17-lo+12),3.6),mid=wide?(ball[0]+0)/2:(Math.min(...ex)+Math.max(...ex))/2*.4;mapFit(k,o.W/2-mid*k,o.top+(m.yd+17)*k);
+  if(o.play&&S.mv)mapFit(S.mv.k,S.mv.ox,S.mv.oy)}
+/* Painted at the phone's own resolution, so nothing is stretched twice. */
+function mapPaint(){const c=$('.hpic'),p=MV&&PICS[MV.m.img];if(!c||!p||!p.complete||!p.naturalWidth)return;const d=Math.min(3,devicePixelRatio||1),{m,k,W,H}=MV,w=Math.round(W*d),h=Math.round(H*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(p,MV.X(m.box[0])*d,MV.Y(m.box[3])*d,(m.box[1]-m.box[0])*k*d,(m.box[3]-m.box[2])*k*d)}
+function holeMap(m,h,o){mapSet(m,h,o);return`<canvas class="hpic" style="width:${o.W}px;height:${o.H}px" aria-hidden="true"></canvas><svg class="hmap" id="hmap" viewBox="0 0 ${o.W} ${o.H}" width="${o.W}" height="${o.H}" role="img" aria-label="${o.label}"><g id="hov">${mapOver()}</g></svg>`}
+/* After a page is drawn, the same picture is put back in place, so it never blinks. */
+function mapMount(){const b=$('.hpic');if(!b||!MV)return;const p=mapPic(MV.m);mapPaint();if(!p.complete)p.onload=()=>{mapPaint();edge()};$('#hmap').addEventListener('touchmove',e=>{if(MV.play)e.preventDefault()},{passive:false})}
+/* The color along the top of the screen, so the clock area matches the picture under it. */
+function mapTop(){try{const p=PICS[MV.m.img];if(!p?.complete||!p.naturalWidth)return'#1b2c20';const c=document.createElement('canvas');c.width=16;c.height=1;const x=c.getContext('2d'),z=p.naturalWidth/((MV.m.box[1]-MV.m.box[0])*MV.k);x.drawImage(p,-MV.X(MV.m.box[0])*z,Math.max(0,-MV.Y(MV.m.box[3])*z),MV.W*z,8*z,0,0,16,1);const d=x.getImageData(0,0,16,1).data,a=[0,0,0];for(let i=0;i<64;i++)if(i%4<3)a[i%4]+=d[i]/16;return'#'+a.map((v,i)=>Math.round(v*.55+[14,28,19][i]*.45).toString(16).padStart(2,'0')).join('')}catch{return'#1b2c20'}}
+function mapShow(){cancelAnimationFrame(mapShow.f);mapShow.f=requestAnimationFrame(()=>{const b=$('.hpic');if(!b)return;mapPaint();$('#hov').innerHTML=mapOver();const z=$('#mapreset');if(z)z.hidden=!S.mv})}
 const mapPill=(x,y,t,cls='')=>{const w=t.length*(/[a-z]/i.test(t)?8.5:12)+24;return`<g transform="translate(${Math.max(w/2+4,Math.min(MV.W-w/2-4,x)).toFixed(1)} ${Math.max(18,Math.min(MV.H-18,y)).toFixed(1)})"><rect x="${-w/2}" y="-16" width="${w}" height="32" rx="16" fill="#fff"/><text y="${/[a-z]/i.test(t)?5:7}" font-size="${/[a-z]/i.test(t)?14:20}" font-weight="700" fill="#0b5a3c" text-anchor="middle">${t}</text></g>`};
-function mapOver(){const {m,h,X,Y,play,ball,k}=MV,L=mainShots(h),at=h.at||[],pt=p=>[X(p[0]),Y(p[1])],seg=(a,b)=>`<path d="M${pt(a).join(' ')}L${pt(b).join(' ')}" stroke="#06281a" stroke-width="5" opacity=".3"/><path d="M${pt(a).join(' ')}L${pt(b).join(' ')}" stroke="#fff" stroke-width="2.5"/>`,g=[0,m.yd];let s='',lab='',used=[];
-  const tag=(a,b,t)=>{const [p,q]=[pt(a),pt(b)];let x=(p[0]+q[0])/2-64,y=(p[1]+q[1])/2;while(used.some(u=>Math.abs(u-y)<36))y+=36;used.push(y);lab+=mapPill(x,y,t)};
+function mapOver(){const {m,h,X,Y,play,ball,k}=MV,L=mainShots(h),at=h.at||[],pt=p=>[X(p[0]),Y(p[1])],seg=(a,b)=>`<path d="M${pt(a).join(' ')}L${pt(b).join(' ')}" stroke="#06281a" stroke-width="5" opacity=".3"/><path d="M${pt(a).join(' ')}L${pt(b).join(' ')}" stroke="#fff" stroke-width="2.5"/>`,g=[0,m.yd],curve=L=>{const P=L.map(pt);let c='M'+P[0].map(v=>v.toFixed(1)).join(' ');P.forEach((b,i)=>{const z=j=>P[(j+P.length)%P.length],[p0,p1,p2,p3]=[z(i-1),b,z(i+1),z(i+2)];c+=`C${[p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,...p2].map(v=>v.toFixed(1)).join(' ')}`});return c+'Z'},G=curve(m.green);let s=`<path d="${G}" fill="#b9ff8a" fill-opacity=".12" stroke="#06281a" stroke-width="5" stroke-opacity=".4"/><path d="${G}" fill="none" stroke="#c9ff9a" stroke-width="2.5"/>`,lab='',used=[];
+  const tag=(a,b,t)=>{const [p,q]=[pt(a),pt(b)];let x=(p[0]+q[0])/2-64,y=(p[1]+q[1])/2;const t0=play?160:24,t1=MV.H-(play?240:24);if(Math.max(p[1],q[1])<t0||Math.min(p[1],q[1])>t1)return;y=Math.max(t0,Math.min(t1,y));while(used.some(u=>Math.abs(u-y)<36))y+=36;used.push(y);lab+=mapPill(x,y,t)};
   const dots=at.slice();L.forEach((q,i)=>{const e=Hole.end(m,h,i);if(at[i]&&e){dots[i+1]=e;s+=seg(at[i],e);const c=q.club?({P:'Wedge',PW:'Wedge'}[q.club]||club(q.club).name):'Shot';tag(at[i],e,`${c}${q.dist?' '+q.dist:''}`)}});
   if(play&&ball&&!Hole.waiting(h)){const a=S.ring||(S.ring=Hole.pin(m,ball)>270?[ball[0]*.4,ball[1]+(m.yd-ball[1])*250/Hole.pin(m,ball)]:null);
     if(a){s+=seg(ball,a)+seg(a,g);const y1=Math.round(Hole.gap(ball,a)),y2=Math.round(Hole.gap(a,g));tag(ball,a,''+y1);tag(a,g,''+y2);const p=pt(a);s+=`<g class="grab"><circle cx="${p[0]}" cy="${p[1]}" r="32" fill="#fff" fill-opacity="0"/><circle cx="${p[0]}" cy="${p[1]}" r="21" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-width="2.5"/><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff"/></g>`}else s+=seg(ball,g)}
@@ -1090,18 +1113,23 @@ function mapOver(){const {m,h,X,Y,play,ball,k}=MV,L=mainShots(h),at=h.at||[],pt=
   if(play&&DEMO){const p=pt(S.sim||(S.sim=[3,-2]));s+=`<g class="grab"><circle cx="${p[0]}" cy="${p[1]}" r="26" fill="#fff" fill-opacity="0"/><circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#f08a24" stroke="#fff" stroke-width="3"/></g>`}
   return s+lab}
 const mapSpots=h=>(h.at||[]).filter(Boolean).length+(h.at&&last(mainShots(h))?.x!=null&&!h.at[mainShots(h).length]?1:0);
-const mapShown=(r,i,h)=>{const m=mapOf(r,i);return m&&mapSpots(h)>1?`<h2>Shot map</h2><div class="shotmap">${holeMap(m,h,{height:420,inset:32,label:'Your shots on this hole. '+mainShots(h).map((s,k)=>`Shot ${k+1}, ${club(s.club)?.name||'chip'}${s.dist?', '+s.dist+' yards':''}`).join('. ')})}</div><p class="soft" style="margin-top:8px">Photo from USDA. Tee boxes © OpenStreetMap.</p>`:''};
+const mapShown=(r,i,h)=>{const m=mapOf(r,i),W=Math.min(430,innerWidth)-32,H=Math.round(W*1.45);return m&&mapSpots(h)>1?`<h2>Shot map</h2><div class="shotmap" style="height:${H}px">${holeMap(m,h,{W,H,top:24,low:24,label:'Your shots on this hole. '+mainShots(h).map((s,k)=>`Shot ${k+1}, ${club(s.club)?.name||'chip'}${s.dist?', '+s.dist+' yards':''}`).join('. ')})}</div><p class="soft" style="margin-top:8px">Photo from USDA. Tee boxes © OpenStreetMap.</p>`:''};
 /* The button names where you are standing. Reaching the second shot is what opens the details for the first one. */
 const NTH=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
 const atWhich=(n,b)=>{const k=b?n+2:n+1;return k===1?'At tee box':NTH[k]?`At ${NTH[k]} shot`:'At next shot'};
+const inPlay=()=>!!S.live&&S.rid===S.live.id&&(S.view==='hole'||S.view==='shot');
+const backIcon='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',nextIcon=backIcon.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7');
 const playMap=(r,i,h)=>r===S.live&&mapOf(r,i)&&!h.quick&&!done(h)&&last(h.shots)?.fin!=='green'&&!byGreen(last(mainShots(h)));
 function mapScreen(r,i,h){const m=mapOf(r,i),b=Hole.ball(h),n=Hole.n(h),w=Hole.waiting(h),g=Hole.green(m,w||b||[0,0]),lastHole=i===r.holes.length-1,R=Math.round;
-  const note=S.locBusy?S.locBusy:S.locErr||(w?`Shot ${n+1} went ${R(Hole.gap(b,w))} yards`:b?g.middle<=270?'At the green needs no location, so tap it any time':`Give or take ${give(S.acc||4)} yards`:DEMO?'Drag the orange dot to pretend you walked':n?'Tap when you reach your ball':'From the card until you tap');
-  return`<div class="holetop"><div class="holehead"><button data-a="go" data-v="${i-1}" ${i?'':'disabled'} aria-label="Previous hole">‹</button><div class="mid"><h1 class="n hn">Hole <span>${r.first+i+1}</span></h1><p style="font-size:16px;margin-top:0">Par ${h.par}, ${h.tee||h.yd} yards, ${roundLine(r)==='Even'?'even':roundLine(r)}</p></div><button data-a="go" data-v="${i+1}" ${lastHole?'disabled':''} aria-label="Next hole">›</button></div>
-  <div class="tiles fmb"><div><b class="n">${R(g.front)}</b>Front</div><div class="mid"><b class="n">${R(g.middle)}</b>Middle</div><div><b class="n">${R(g.back)}</b>Back</div></div></div>
-  ${holeMap(m,h,{height:Math.max(320,innerHeight-376),play:true,label:`Map of hole ${r.first+i+1}. ${R(g.middle)} yards to the middle of the green.`})}
-  <p class="mapnote" id="mapnote" aria-live="polite">${note}</p>
-  <div class="foot">${w?`<button class="main" data-a="mapShot">Add shot ${n+1}</button><button class="alt" data-a="mapUndo">Take back this spot</button>`:`${b&&g.middle<=270?`<div class="two"><button class="main" data-a="atBall" ${S.locBusy?'disabled':''}>${S.locBusy?'Hold still':atWhich(n,b)}</button><button class="main" data-a="toGreen" ${S.locBusy?'disabled':''}>At the green</button></div>`:`<button class="main" data-a="atBall" ${S.locBusy?'disabled':''}>${S.locBusy?'Hold still':atWhich(n,b)}</button>`}<button class="alt" data-a="addShot">${n?'Type the next shot':'Type the tee shot'} instead</button>`}</div>`}
+  const note=S.locBusy?S.locBusy:S.locErr||(w?`Shot ${n+1} went ${R(Hole.gap(b,w))} yards`:b?S.acc?`Give or take ${give(S.acc)} yards`:'':DEMO?'Drag the orange dot to pretend you walked':'');
+  const go=(v,off,l,ic)=>`<button data-a="go" data-v="${v}" ${off?'disabled':''} aria-label="${l}">${ic}</button>`,dis=S.locBusy?'disabled':'';
+  return`<div class="mapfull">${holeMap(m,h,{W:Math.min(430,innerWidth),H:innerHeight,top:136,low:248,play:true,label:`Map of hole ${r.first+i+1}. ${R(g.middle)} yards to the middle of the green.`})}<div class="mfade"></div>
+  <div class="mtop"><button class="mback" data-a="leave" aria-label="Back to Play">${backIcon}</button><div class="mcard"><div class="mnow"><b class="n mnum">${r.first+i+1}</b><div>Mid green<span><b class="n">${R(g.middle)}</b> yds</span></div></div><div>Par<b class="n">${h.par}</b></div><div>${r.tee}<b class="n">${h.tee||h.yd}</b></div><div class="mhcp">Handicap<b class="n">${h.hcp}</b></div></div></div>
+  <p class="mends"><span>Front <b class="n">${R(g.front)}</b></span><span>Back <b class="n">${R(g.back)}</b></span></p>
+  <button class="mreset" id="mapreset" data-a="mapReset" ${S.mv?'':'hidden'}>Reset map</button>
+  <div class="mlow"><p class="mapnote" id="mapnote" aria-live="polite">${note}</p>
+  <div class="mhole">${go(i-1,!i,'Previous hole',backIcon)}<h1>Hole ${r.first+i+1}</h1>${go(i+1,lastHole,'Next hole',nextIcon)}</div>
+  ${w?`<button class="main" data-a="mapShot">Add shot ${n+1}</button><button class="mtype" data-a="mapUndo">Take back this spot</button>`:`${b&&g.middle<=270?`<div class="two"><button class="main" data-a="atBall" ${dis}>${S.locBusy?'Hold still':atWhich(n,b)}</button><button class="main" data-a="toGreen" ${dis}>At the green</button></div>`:`<button class="main" data-a="atBall" ${dis}>${S.locBusy?'Hold still':atWhich(n,b)}</button>`}<button class="mtype" data-a="addShot">${n?'Type the next shot':'Type the tee shot'} instead</button>`}</div></div>`}
 Object.assign(A,{
  atBall:async()=>{const r=S.live,i=S.hole,h=r.holes[i],m=mapOf(r,i);if(S.locBusy)return;S.locErr='';S.locBusy='Checking your location';draw();let p,acc;
    const here=()=>S.live===r&&S.hole===i&&S.view==='hole';
@@ -1109,19 +1137,29 @@ Object.assign(A,{
    S.locBusy='';if(!p){if(here())draw();return}
    if(acc>45){S.locErr=acc>100?'Turn on Precise Location in Settings':'Signal is weak, try again';if(here())draw();return}
    if(Hole.pin(m,p)>m.yd+300){S.locErr='You look too far from this hole';if(here())draw();return}
-   S.acc=acc;const n=Hole.n(h),b=Hole.ball(h);S.ring=null;
+   S.acc=acc;const n=Hole.n(h),b=Hole.ball(h);S.ring=S.mv=null;
    if(!b||Hole.gap(b,p)<=8)Hole.put(h,n,p);else Hole.put(h,n+1,p);
    Hole.measure(m,h);if(!here())return Store.save();
    if(Hole.waiting(h))A.mapShot();else{draw();say(`${Math.round(Hole.pin(m,p))} yards to the middle`)}},
  mapShot:()=>{const h=S.live.holes[S.hole],m=mapOf(S.live,S.hole),w=Hole.waiting(h);A.addShot();const d=S.draft;d.gps=Math.max(1,Math.round(Hole.gap(Hole.ball(h),w)));if(Hole.on(m,w)){d.fin='green';d.auto=true;if(d.aim==='tee'){d.aim='green';d.aimSet=true}}draw(1)},
  toGreen:()=>{const h=S.live.holes[S.hole],m=mapOf(S.live,S.hole),b=Hole.ball(h);A.addShot();Object.assign(S.draft,{pin:Math.max(1,Math.round(Hole.pin(m,b))),aim:'green',aimSet:true,swingSet:false,x:null,y:null});defaults(S.draft,h,S.edit);draw(1)},
- mapUndo:()=>{const h=S.live.holes[S.hole];h.at.length=Hole.n(h)+1;S.ring=null;draw()}});
+ mapUndo:()=>{const h=S.live.holes[S.hole];h.at.length=Hole.n(h)+1;S.ring=S.mv=null;draw()},
+ mapReset:()=>{S.mv=null;draw()},
+ leave:()=>{S.view=null;S.tab='play';S.mv=null;draw(1)}});
 addEventListener('resize',()=>{if($('#hmap')&&!S.locBusy)draw()});
-let mapDrag=null;
-document.addEventListener('pointerdown',e=>{const v=e.target.closest('#hmap');if(!v||!MV?.play||!e.isPrimary)return;const b=v.getBoundingClientRect(),z=MV.W/b.width,p=[(e.clientX-b.left)*z,(e.clientY-b.top)*z],near=[['sim',DEMO&&S.sim],['ring',S.ring]].filter(q=>q[1]).map(([n,q])=>[n,Math.hypot(MV.X(q[0])-p[0],MV.Y(q[1])-p[1])]).sort((a,b)=>a[1]-b[1])[0];
-  if(near&&near[1]<36)mapDrag={id:e.pointerId,what:near[0]};else if(!Hole.waiting(MV.h)&&MV.ball){const q=MV.back(...p);if(q[1]<=MV.m.yd+20){S.ring=q;mapDrag={id:e.pointerId,what:'ring'};$('#hov').innerHTML=mapOver()}}if(mapDrag)v.setPointerCapture?.(e.pointerId)});
-document.addEventListener('pointermove',e=>{if(!mapDrag||e.pointerId!==mapDrag.id||!$('#hmap'))return;const b=$('#hmap').getBoundingClientRect(),z=MV.W/b.width;let q=MV.back((e.clientX-b.left)*z,(e.clientY-b.top)*z);const [x0,x1,y0,y1]=MV.m.box;S[mapDrag.what]=[Math.max(x0,Math.min(x1,q[0])),Math.max(y0,Math.min(y1,q[1]))];cancelAnimationFrame(mapDrag.f);mapDrag.f=requestAnimationFrame(()=>{if($('#hov'))$('#hov').innerHTML=mapOver()})});
-for(const n of['pointerup','pointercancel'])document.addEventListener(n,()=>{mapDrag=null});
+/* One finger moves the circle. Two fingers zoom and slide the map. */
+const mapPts=new Map();let mapDrag=null,mapPinch=null;
+const mapXY=e=>{const b=$('#hmap').getBoundingClientRect(),z=MV.W/b.width;return[(e.clientX-b.left)*z,(e.clientY-b.top)*z]};
+document.addEventListener('pointerdown',e=>{const v=e.target.closest('#hmap');if(!v||!MV?.play||e.button)return;const p=mapXY(e);mapPts.set(e.pointerId,p);v.setPointerCapture?.(e.pointerId);
+  if(mapPts.size===2){if(mapDrag){S[mapDrag.what]=mapDrag.was;mapDrag=null}const [a,b]=[...mapPts.values()];mapPinch={d:Math.max(20,Hole.gap(a,b)),k:MV.k,at:MV.back((a[0]+b[0])/2,(a[1]+b[1])/2)};return mapShow()}
+  if(mapPts.size>2)return;const near=[['sim',DEMO&&S.sim],['ring',S.ring]].filter(q=>q[1]).map(([n,q])=>[n,Math.hypot(MV.X(q[0])-p[0],MV.Y(q[1])-p[1])]).sort((a,b)=>a[1]-b[1])[0];
+  if(near&&near[1]<36)mapDrag={id:e.pointerId,what:near[0],was:S[near[0]]};else if(!Hole.waiting(MV.h)&&MV.ball)mapDrag={id:e.pointerId,what:'ring',was:S.ring,wait:p}});
+const ringAt=(w,p)=>{const q=MV.back(...p),[x0,x1,y0,y1]=MV.m.box;S[w]=[Math.max(x0,Math.min(x1,q[0])),Math.max(y0,Math.min(y1,q[1]))]};
+document.addEventListener('pointermove',e=>{if(!mapPts.has(e.pointerId)||!$('#hmap'))return;const p=mapXY(e);mapPts.set(e.pointerId,p);
+  if(mapPinch&&mapPts.size===2){const [a,b]=[...mapPts.values()],k=Math.max(.1,Math.min(6,mapPinch.k*Hole.gap(a,b)/mapPinch.d)),c=[(a[0]+b[0])/2,(a[1]+b[1])/2];mapFit(k,c[0]-mapPinch.at[0]*k,c[1]+mapPinch.at[1]*k);S.mv={k:MV.k,ox:MV.ox,oy:MV.oy};return mapShow()}
+  if(!mapDrag||e.pointerId!==mapDrag.id)return;if(mapDrag.wait&&Hole.gap(p,mapDrag.wait)<4)return;mapDrag.wait=null;ringAt(mapDrag.what,p);mapShow()});
+for(const n of['pointerup','pointercancel'])document.addEventListener(n,e=>{if(!mapPts.delete(e.pointerId))return;if(mapDrag&&mapDrag.id===e.pointerId){if(mapDrag.wait&&n==='pointerup'){ringAt('ring',mapDrag.wait);mapShow()}mapDrag=null}if(mapPts.size<2){if(mapPinch)requestAnimationFrame(edge);mapPinch=null}if(!mapPts.size)mapDrag=null});
+for(const n of['gesturestart','dblclick'])document.addEventListener(n,e=>{if(e.target.closest?.('.mapfull'))e.preventDefault()});
 if(DEMO)draw(1);else Store.load().then(()=>{Sync.start().then(()=>draw())}).catch(()=>{Store.db=null;S.trouble=true}).finally(()=>draw(1));
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
