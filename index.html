@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-dMmFDlnlPwSbEI1P0lUSeu9jZaiiceQuX8EIwusXtQc='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-WymyyKlomjsf311X4F4iySQgIKj21CJ5LrLBFdPG4U8='; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Hess Golf</title>
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0b5a3c">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hess Golf">
@@ -195,13 +195,13 @@ h2+.glass{margin-top:8px}
 .hmap{position:absolute;left:0;top:0;display:block;touch-action:none;font-family:inherit}.hmap .grab{cursor:grab}
 .mfade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(14,28,19,.45),rgba(14,28,19,0) 96px),linear-gradient(0deg,rgba(14,28,19,.72),rgba(14,28,19,.4) 120px,rgba(14,28,19,0) 232px)}
 .mtop{position:absolute;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center}
-.mback{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center}.mback,.mcard,.mends,.mhole,.mreset{background:rgba(24,40,31,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 1px rgba(255,255,255,.22),0 4px 16px rgba(4,16,10,.35);color:#fff}
+.mback{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center}.mback,.mscore,.mcard,.mends,.mhole,.mreset{background:rgba(24,40,31,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 1px rgba(255,255,255,.22),0 4px 16px rgba(4,16,10,.35);color:#fff}
 .mcard{flex:1;min-width:0;height:64px;display:flex;align-items:stretch;border-radius:20px;overflow:hidden;font-size:14px;line-height:20px;color:#d5e0d9}.mcard>div{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 4px;white-space:nowrap}.mcard b{display:block;font-size:20px;line-height:24px;color:#fff}.mcard .mnow{flex:none;flex-direction:row;gap:12px;padding:0 12px;background:#0e1f16}.mnow span{display:block}.mnow span b{display:inline}.mnow .mnum{font-size:28px;line-height:32px}
 .mends{position:absolute;right:16px;top:calc(88px + env(safe-area-inset-top));display:flex;gap:16px;height:32px;align-items:center;padding:0 16px;border-radius:16px;font-size:14px;color:#d5e0d9}.mends b{color:#fff}@media(max-width:359px){.mhcp{display:none!important}}
 .mreset{position:absolute;left:16px;top:calc(88px + env(safe-area-inset-top));min-height:48px;padding:8px 16px;border-radius:24px;font-size:14px;font-weight:600}.mreset[hidden]{display:none}
 .mlow{position:absolute;left:16px;right:16px;bottom:max(8px,calc(env(safe-area-inset-bottom) - 8px))}
 .mapnote:empty{display:none}.mapnote{height:24px;margin-bottom:4px;font-size:14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-.mhole{display:grid;overflow:hidden;width:240px;margin-left:auto;margin-right:auto;grid-template-columns:64px 1fr 64px;align-items:center;border-radius:20px;margin-bottom:8px;text-align:center}.mhole button{height:56px;display:grid;place-items:center}.mhole button:disabled{opacity:.3}.mhole h1{font-size:20px;line-height:56px;font-weight:700;background:#0e1f16}
+.mhole{display:grid;overflow:hidden;grid-template-columns:64px 1fr 64px;align-items:center;border-radius:20px;text-align:center}.mhole button{height:56px;display:grid;place-items:center}.mhole button:disabled{opacity:.3}.mhole h1{font-size:20px;line-height:56px;font-weight:700;background:#0d6a45}
 .mlow .main{background:#fff;color:var(--green);border-radius:16px;box-shadow:0 8px 24px rgba(4,30,20,.35)}.mlow .main:disabled{background:#d9e6df;color:#38574a}
 .mlow .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mlow .two .main{padding:8px}.mtype{display:block;width:100%;min-height:44px;text-align:center;font-weight:600;font-size:14px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .shotmap{position:relative;border-radius:20px;overflow:hidden;background:#14241a;margin-top:8px}.shotmap .hmap{touch-action:auto}.mapv .trouble{position:fixed;left:0;right:0;top:0;z-index:4}
@@ -211,6 +211,7 @@ body.playing nav{display:none}body.playing{--bar:max(16px,calc(env(safe-area-ins
 /* On the phone the strip at the very top only names its color to iOS. It paints nothing, so no blur and no band over the map. */
 @media(display-mode:standalone){body:has(.mapfull) #edge{height:12px;-webkit-background-clip:text;background-clip:text}}
 html:has(.mapfull),body:has(.mapfull){overflow:hidden;height:100%;overscroll-behavior:none}#app.mapv{min-height:0}
+.mrow{display:grid;grid-template-columns:64px 1fr;gap:8px;margin-bottom:8px}.mscore{height:56px;border-radius:20px;display:grid;place-items:center;font-size:28px;line-height:32px;font-weight:700}
 #aim{touch-action:none;cursor:grab}
 </style>
 </head>
@@ -1128,7 +1129,7 @@ function mapScreen(r,i,h){const m=mapOf(r,i),b=Hole.ball(h),n=Hole.n(h),w=Hole.w
   <p class="mends"><span>Front <b class="n">${R(g.front)}</b></span><span>Back <b class="n">${R(g.back)}</b></span></p>
   <button class="mreset" id="mapreset" data-a="mapReset" ${S.mv?'':'hidden'}>Reset map</button>
   <div class="mlow"><p class="mapnote" id="mapnote" aria-live="polite">${note}</p>
-  <div class="mhole">${go(i-1,!i,'Previous hole',backIcon)}<h1>Hole ${r.first+i+1}</h1>${go(i+1,lastHole,'Next hole',nextIcon)}</div>
+  <div class="mrow"><p class="mscore n" id="mscore" role="img" aria-label="Your round, ${roundLine(r).toLowerCase()}">${rel(total(r)-parOf(r))}</p><div class="mhole">${go(i-1,!i,'Previous hole',backIcon)}<h1>Hole ${r.first+i+1}</h1>${go(i+1,lastHole,'Next hole',nextIcon)}</div></div>
   ${w?`<button class="main" data-a="mapShot">Add shot ${n+1}</button><button class="mtype" data-a="mapUndo">Take back this spot</button>`:`${b&&g.middle<=270?`<div class="two"><button class="main" data-a="atBall" ${dis}>${S.locBusy?'Hold still':atWhich(n,b)}</button><button class="main" data-a="toGreen" ${dis}>At the green</button></div>`:`<button class="main" data-a="atBall" ${dis}>${S.locBusy?'Hold still':atWhich(n,b)}</button>`}<button class="mtype" data-a="addShot">${n?'Type the next shot':'Type the tee shot'} instead</button>`}</div></div>`}
 Object.assign(A,{
  atBall:async()=>{const r=S.live,i=S.hole,h=r.holes[i],m=mapOf(r,i);if(S.locBusy)return;S.locErr='';S.locBusy='Checking your location';draw();let p,acc;
